@@ -1,4 +1,5 @@
 
+<img width="1774" height="887" alt="docker" src="https://github.com/user-attachments/assets/bc5e17c3-a3e2-488d-916b-84d5f07154c3" />
 Docker is een platform waar applicaties in containers kunnen worden uitgevoerd. Een container bevat alles om een applicatie te laten draaien, zoals de code, libraries en config bestanden.
 
 ## Waarom Docker gebruiken?
