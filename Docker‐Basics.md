@@ -111,8 +111,3 @@ docker stop nginx
 docker rm nginx
 ```
 
-### Voorbeeld resultaat
-
-Hieronder is een screenshot van Docker Desktop nadat de installatie succesvol werd afgerond.
-
-<img width="1020" height="550" alt="3" src="https://github.com/user-attachments/assets/e2918b51-d600-4c16-bf8c-114ccd205935" />
