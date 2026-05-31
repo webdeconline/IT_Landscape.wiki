@@ -1,3 +1,6 @@
+
+<img width="1536" height="1024" alt="mongodb" src="https://github.com/user-attachments/assets/e3bb231e-b690-4bac-b56a-04a5eb1f932e" />
+
 ## Inleiding tot MongoDB
 
 MongoDB is een NoSQL database die gegevens opslaat in documenten in plaats van tabellen.
