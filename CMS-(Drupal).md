@@ -93,12 +93,13 @@ http://localhost:8081
 
 ### Stap 6 - Installatieprofiel kiezen
 
-<img width="633" height="802" alt="8" src="https://github.com/user-attachments/assets/8f8b61f4-d8f2-482d-8c10-d1ed45457d01" />
+
 ---
 
 
 
 ### Stap 7 - Database configureren
+
 
 Voor de database werden volgende instellingen gebruikt:
 
@@ -126,8 +127,8 @@ Poort:
 3306
 ```
 
+<img width="633" height="802" alt="8" src="https://github.com/user-attachments/assets/8f8b61f4-d8f2-482d-8c10-d1ed45457d01" />
 
-<img width="617" height="897" alt="9" src="https://github.com/user-attachments/assets/84bb9a6b-9446-42ed-8da6-fab2ced89934" />
 
 ---
 
@@ -139,8 +140,7 @@ Tijdens de configuratie werden volgende gegevens ingevoerd:
 - E-mailadres
 - Administrator account
 - Tijdzone
-
-[SCREENSHOT 8]
+<img width="617" height="897" alt="9" src="https://github.com/user-attachments/assets/84bb9a6b-9446-42ed-8da6-fab2ced89934" />
 
 ---
 
@@ -148,7 +148,8 @@ Tijdens de configuratie werden volgende gegevens ingevoerd:
 
 Na de installatie werd de Drupal homepage succesvol weergegeven.
 
-[SCREENSHOT 9]
+
+<img width="965" height="907" alt="10" src="https://github.com/user-attachments/assets/6084b8cd-16b7-4bac-9851-822d121c7191" />
 
 ---
 
@@ -164,7 +165,6 @@ De pagina bevat informatie over:
 - Ervaring
 - Projecten
 
-[SCREENSHOT CV PAGINA]
 
 ---
 
