@@ -10,6 +10,21 @@ Waarom Docker gebruiken?
 
 Docker werd uitgebracht in 2013. Tegenwoordig wordt Docker wereldwijd gebruikt voor softwareontwikkeling, testing en deployment.
 
+Basis commando's:
+-Docker versie controleren
+ -docker --version
+-Actieve containers bekijken
+ -docker ps
+-Alle containers bekijken
+ -docker ps -a
+-Docker images bekijken
+ -docker images
+-Container stoppen
+ -docker stop <containernaam>
+-Container verwijderen
+ -docker rm <containernaam>
+
+
 Installatie van Docker Desktop:
 
 Voor dit project werd Docker Desktop geïnstalleerd op Windows 11.
