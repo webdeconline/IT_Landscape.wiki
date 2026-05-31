@@ -166,4 +166,4 @@ ghcr.io/webdeconline/it_landscape:latest
 
 ## Besluit
 
-De CI/CD pipeline werd succesvol opgezet met GitHub Actions. Wanneer een wijziging naar de main branch wordt gepusht, wordt automatisch een nieuwe Docker image gebouwd en gepubliceerd naar GitHub Container Registry.
+Met GitHub Actions werd een automatische CI/CD pipeline opgezet. Bij elke wijziging aan de main branch in github wordt automatisch een Docker image gebouwd en gepubliceerd naar GitHub Container Registry.
