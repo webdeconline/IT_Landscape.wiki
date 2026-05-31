@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/743d9667-3833-43c3-b0cb-abe94d604863" width="800">
+  <img src="https://github.com/user-attachments/assets/743d9667-3833-43c3-b0cb-abe94d604863" width="600">
 </p>
 ## Wat is CI/CD?
 
