@@ -1,4 +1,6 @@
 
+<img width="1536" height="1024" alt="CMS" src="https://github.com/user-attachments/assets/ef2d62c0-6eb5-4127-98c2-c4afebf9fb65" />
+
 ## Inleiding tot Drupal
 
 Voor deze opdracht heb ik gekozen voor Drupal als Content Management Systeem (CMS).
