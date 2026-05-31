@@ -160,6 +160,8 @@ ghcr.io/webdeconline/it_landscape:latest
 
 <img width="363" height="137" alt="8" src="https://github.com/user-attachments/assets/efb9e1b4-f3a8-4c5b-8f28-e62e56c063dd" />
 
+<img width="1698" height="896" alt="image" src="https://github.com/user-attachments/assets/fb696a6f-278d-4e2d-a056-0ffa2281e919" />
+
 ---
 
 ## Besluit
