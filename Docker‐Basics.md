@@ -1,10 +1,8 @@
-
 <p align="center">
   <img src="https://github.com/user-attachments/assets/bc5e17c3-a3e2-488d-916b-84d5f07154c3" width="600">
 </p>
 
-##  Wat is Docker
-
+## Wat is Docker
 
 Docker is een platform waar applicaties in containers kunnen worden uitgevoerd. Een container bevat alles om een applicatie te laten draaien, zoals de code, libraries en config bestanden.
 
@@ -83,4 +81,3 @@ Installatiestappen, hieronder bevind zich de screenshots van de installatie.
 <img width="1020" height="550" alt="3" src="https://github.com/user-attachments/assets/e2918b51-d600-4c16-bf8c-114ccd205935" />
 
 ---
-
