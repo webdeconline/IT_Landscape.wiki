@@ -1,4 +1,5 @@
 
+<img width="1672" height="941" alt="CICD" src="https://github.com/user-attachments/assets/743d9667-3833-43c3-b0cb-abe94d604863" />
 ## Wat is CI/CD?
 
 CI/CD staat voor Continuous Integration en Continuous Deployment.
