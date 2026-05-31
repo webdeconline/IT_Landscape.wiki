@@ -3,7 +3,6 @@
   <img src="https://github.com/user-attachments/assets/bc5e17c3-a3e2-488d-916b-84d5f07154c3" width="600">
 </p>
 
-<hr>
 ##  Wat is Docker
 
 
