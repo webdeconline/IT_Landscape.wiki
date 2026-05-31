@@ -132,7 +132,7 @@ docker rm mongodb
 
 ## Gebruik van Docker Volumes
 
-Docker volumes zorgen ervoor dat gegevens behouden blijven wanneer containers worden verwijderd of opnieuw worden gestart.
+Docker volumes zorgen ervoor dat gegevens bijgehouden worden wanneer containers worden verwijderd of opnieuw worden gestart.
 
 Voordelen van volumes:
 
@@ -140,8 +140,6 @@ Voordelen van volumes:
 - Back-ups mogelijk
 - Data blijft behouden
 - Gemakkelijk beheer
-
-Voor productieomgevingen wordt aangeraden MongoDB altijd samen met volumes te gebruiken.
 
 ---
 
