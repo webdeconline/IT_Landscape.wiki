@@ -44,8 +44,9 @@ services:
 
 ### Stap 1 - Docker Compose bestand aanmaken
 
-<img width="1905" height="761" alt="1" src="https://github.com/user-attachments/assets/86b0b190-dde6-45b6-adfd-6931eccc91e4" />
 
+
+<img width="1280" height="430" alt="3" src="https://github.com/user-attachments/assets/b1b4ec8f-313a-4a31-92c2-e5dc665393a5" />
 
 ---
 
@@ -55,7 +56,9 @@ services:
 docker compose up -d
 ```
 
-<img width="1451" height="157" alt="2" src="https://github.com/user-attachments/assets/92562b6d-b62f-4fc0-ab7f-1e7232a23d40" />
+<img width="1482" height="392" alt="4" src="https://github.com/user-attachments/assets/973e6ff7-34cd-4b9b-92ea-e91f26996149" />
+
+<img width="1472" height="232" alt="5" src="https://github.com/user-attachments/assets/956f4472-0b51-41b7-920b-f92b9285cf9c" />
 
 
 ---
@@ -65,8 +68,9 @@ docker compose up -d
 ```bash
 docker ps
 ```
+<img width="1453" height="282" alt="6" src="https://github.com/user-attachments/assets/5fb7b593-5a8d-43a3-a021-7ab08a9dcf99" />
 
-[SCREENSHOT 3]
+
 
 ---
 
@@ -78,21 +82,21 @@ De Drupal installatie werd geopend via:
 http://localhost:8081
 ```
 
-[SCREENSHOT 4]
 
 ---
 
 ### Stap 5 - Taal kiezen
+<img width="1361" height="618" alt="7" src="https://github.com/user-attachments/assets/6d3ff676-5157-4847-9c50-2fcad543c133" />
 
-[SCREENSHOT 5]
 
 ---
 
 ### Stap 6 - Installatieprofiel kiezen
 
-[SCREENSHOT 6]
-
+<img width="633" height="802" alt="8" src="https://github.com/user-attachments/assets/8f8b61f4-d8f2-482d-8c10-d1ed45457d01" />
 ---
+
+
 
 ### Stap 7 - Database configureren
 
@@ -122,7 +126,8 @@ Poort:
 3306
 ```
 
-[SCREENSHOT 7]
+
+<img width="617" height="897" alt="9" src="https://github.com/user-attachments/assets/84bb9a6b-9446-42ed-8da6-fab2ced89934" />
 
 ---
 
