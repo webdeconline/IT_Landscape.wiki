@@ -1,4 +1,3 @@
-# Docker-Basics
 
 Docker is een platform waar applicaties in containers kunnen worden uitgevoerd. Een container bevat alles om een applicatie te laten draaien, zoals de code, libraries en config bestanden.
 
