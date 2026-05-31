@@ -1,5 +1,7 @@
 
-<img width="1536" height="1024" alt="CMS" src="https://github.com/user-attachments/assets/ef2d62c0-6eb5-4127-98c2-c4afebf9fb65" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ef2d62c0-6eb5-4127-98c2-c4afebf9fb65" width="800">
+</p>
 
 ## Inleiding tot Drupal
 
