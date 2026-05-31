@@ -9,7 +9,7 @@ Docker is een platform waar applicaties in containers kunnen worden uitgevoerd. 
 - Minder configuratieproblemen
 - Goede ondersteuning voor DevOps en CI/CD
 
-Docker werd uitgebracht in 2013. Tegenwoordig wordt Docker wereldwijd gebruikt voor softwareontwikkeling, testing en deployment.
+Docker werd uitgebracht in 2013. Tegenwoordig word Docker wereldwijd gebruikt voor softwareontwikkeling, testing en deployment.
 
 ---
 
