@@ -621,8 +621,9 @@ Daarna heb ik:
 - een eigen CV-contenttype gemaakt;
 - een extra tekstveld toegevoegd;
 - een persoonlijke CV-pagina gemaakt;
+- een eigen Drupal-theme gemaakt en als standaardtheme ingesteld;
 - volumes toegevoegd voor persistente opslag;
-- en getest of mijn CV na het opnieuw aanmaken van de containers nog bleef bestaan.
+- getest of mijn CV na het opnieuw aanmaken van de containers nog bleef bestaan.
 
 De databasegegevens worden bewaard in:
 
