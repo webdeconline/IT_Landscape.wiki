@@ -6,96 +6,136 @@
 
 ## Wat is Docker?
 
-Docker is een platform waarmee applicaties in containers kunnen worden uitgevoerd. Een container bevat alles wat nodig is om een applicatie te laten draaien, zoals de code, libraries en configuratiebestanden.
+Docker is een platform waarmee applicaties in containers kunnen draaien.
 
-## Waarom Docker gebruiken?
+Zo'n container bevat alles wat nodig is om een applicatie uit te voeren, bijvoorbeeld de code, libraries en configuratiebestanden.
 
-- Eenvoudige installatie van software
-- Werkt op verschillende computers op dezelfde manier
-- Snelle deployment
-- Minder configuratieproblemen
-- Goede ondersteuning voor DevOps en CI/CD
-
-### Historiek en huidige toepassingen
-
-Docker bestaat sinds 2013. Containers zijn populair omdat ze lichter zijn dan volledige virtuele machines en omdat een applicatie in dezelfde omgeving kan draaien op verschillende computers.
-
-Docker wordt tegenwoordig onder andere gebruikt voor softwareontwikkeling, testing, CI/CD, microservices en het deployen van applicaties.
+Het voordeel hiervan is dat een applicatie op verschillende computers in ongeveer dezelfde omgeving kan draaien.
 
 ---
 
-## Docker images en containers
+# Waarom Docker gebruiken?
 
-Een Docker image is een soort blauwdruk waarmee een container kan worden gemaakt. In een image staan bijvoorbeeld de applicatie, de benodigde bestanden en de configuratie die nodig zijn om de applicatie uit te voeren.
+Enkele voordelen van Docker zijn:
 
-Een container is een actieve instantie van een image. Het image zelf verandert niet wanneer een container wordt gestart. Van hetzelfde image kunnen meerdere containers worden gemaakt.
+- Software is eenvoudiger op te starten
+- De omgeving blijft op verschillende computers hetzelfde
+- Containers starten snel
+- Minder problemen met verschillende configuraties
+- Handig voor development, testing en CI/CD
+- Applicaties kunnen eenvoudiger verplaatst worden tussen systemen
 
-In mijn demo is `docker-basics-demo` het Docker image. Wanneer ik dit image start, wordt er een container gemaakt waarin de Nginx-webserver en mijn HTML-pagina draaien.
+## Historiek en toepassingen
+
+Docker bestaat sinds 2013.
+
+Containers werden populair omdat ze meestal lichter zijn dan volledige virtuele machines. Bij een virtuele machine draait er meestal een volledig apart besturingssysteem, terwijl containers de resources van het hostsysteem efficiënter kunnen gebruiken.
+
+Docker wordt tegenwoordig bijvoorbeeld gebruikt voor:
+
+- Softwareontwikkeling
+- Testing
+- CI/CD
+- Microservices
+- Webapplicaties
+- Deployment naar servers en cloudomgevingen
 
 ---
 
-## Basiscommando's
+# Docker images en containers
 
-### Docker-versie controleren
+Een Docker image kan ik zien als een soort basis of blauwdruk.
+
+In het image staan de bestanden en instellingen die nodig zijn om de applicatie te draaien.
+
+Een container is een draaiende instantie van zo'n image.
+
+In mijn demo heet mijn image:
+
+```text
+docker-basics-demo
+```
+
+Wanneer ik dit image start, wordt er een container gemaakt waarin Nginx mijn HTML-pagina uitvoert.
+
+Van hetzelfde image kunnen ook meerdere containers gestart worden.
+
+---
+
+# Basiscommando's
+
+## Docker-versie controleren
 
 ```bash
 docker --version
 ```
 
-Met dit commando kan ik controleren welke versie van Docker op mijn computer geïnstalleerd is.
+Met dit commando controleer ik welke Docker-versie op mijn computer geïnstalleerd is.
 
-### Actieve containers bekijken
+---
+
+## Actieve containers bekijken
 
 ```bash
 docker ps
 ```
 
-`docker ps` toont alle containers die op dat moment actief zijn.
+Dit toont de containers die op dit moment actief zijn.
 
-Tijdens mijn demo gebruikte ik dit commando om te controleren of mijn container correct was gestart.
+Tijdens mijn demo gebruikte ik dit om te controleren of mijn container correct draaide.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-ps.png" width="900" alt="Docker ps">
 
-### Alle containers bekijken
+---
+
+## Alle containers bekijken
 
 ```bash
 docker ps -a
 ```
 
-De optie `-a` betekent *all*. Hierdoor worden niet alleen actieve containers weergegeven, maar ook containers die gestopt zijn.
+Met `-a` worden ook de containers getoond die niet meer actief zijn.
 
-### Docker images bekijken
+Zo kon ik bijvoorbeeld controleren of een gestopte container nog aanwezig was.
+
+---
+
+## Docker images bekijken
 
 ```bash
 docker images
 ```
 
-Dit commando toont de Docker images die lokaal op mijn computer beschikbaar zijn.
+Dit commando toont de Docker images die lokaal op mijn computer staan.
 
-In onderstaande screenshot is mijn eigen image `docker-basics-demo` zichtbaar.
+Hier is mijn eigen image `docker-basics-demo` zichtbaar.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-images.png" width="900" alt="Docker images">
 
-### Een image bouwen
+---
+
+# Een eigen Docker image bouwen
+
+Voor mijn demo heb ik eerst een image gebouwd met:
 
 ```bash
 docker build -t docker-basics-demo .
 ```
 
-Met `docker build` wordt een nieuw Docker image gebouwd op basis van een Dockerfile.
+Hierbij betekent:
 
-- `build` geeft aan dat Docker een image moet bouwen.
-- `-t` geeft het image een naam of tag.
-- `docker-basics-demo` is de naam die ik aan mijn image heb gegeven.
-- `.` betekent dat Docker de huidige map gebruikt als build context.
-
-Hieronder is te zien hoe mijn image succesvol werd gebouwd.
+- `docker build` dat Docker een nieuw image moet bouwen
+- `-t` geeft het image een naam
+- `docker-basics-demo` is de naam van mijn image
+- `.` betekent dat Docker de bestanden uit de huidige map gebruikt
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-build.png" width="900" alt="Docker build">
 
-### Een container starten
+---
 
-Voor mijn demo gebruikte ik:
+# Container starten
+
+Daarna heb ik de container gestart met:
 
 ```bash
 docker run -d -p 8080:80 --name docker-basics-container docker-basics-demo
@@ -103,13 +143,13 @@ docker run -d -p 8080:80 --name docker-basics-container docker-basics-demo
 
 Bij dit commando:
 
-- `docker run` maakt en start een container.
-- `-d` laat de container op de achtergrond draaien.
-- `-p 8080:80` koppelt poort 8080 van mijn computer aan poort 80 van de container.
-- `--name docker-basics-container` geeft de container een herkenbare naam.
-- `docker-basics-demo` is het image waarvan de container wordt gemaakt.
+- `docker run` maakt en start een container
+- `-d` laat de container op de achtergrond draaien
+- `-p 8080:80` koppelt poort 8080 van mijn computer aan poort 80 van de container
+- `--name` geeft de container een eigen naam
+- `docker-basics-demo` is het image dat gebruikt wordt
 
-Door de poortmapping kon ik mijn website openen via:
+Daarna kon ik de webpagina openen via:
 
 ```text
 http://localhost:8080
@@ -117,39 +157,51 @@ http://localhost:8080
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/basis-demo.png" width="700" alt="Docker Basics demo">
 
-### Container stoppen
+---
+
+# Container stoppen
+
+Om mijn container te stoppen gebruikte ik:
 
 ```bash
-docker stop <containernaam>
+docker stop docker-basics-container
 ```
 
-Dit commando stopt een container die momenteel actief is.
+Na het stoppen bestaat de container nog wel, maar hij draait niet meer.
 
-Na het stoppen blijft de container bestaan, maar hij draait niet meer. Met `docker ps -a` kan een gestopte container nog steeds worden teruggevonden.
-
-### Container verwijderen
+Met:
 
 ```bash
-docker rm <containernaam>
+docker ps -a
 ```
 
-Dit commando verwijdert een gestopte container.
+kan ik hem dan nog terugvinden.
 
-Tijdens mijn demo heb ik eerst de container gestopt en daarna verwijderd.
+---
+
+# Container verwijderen
+
+Een gestopte container kan verwijderd worden met:
+
+```bash
+docker rm docker-basics-container
+```
+
+Tijdens mijn demo heb ik de container eerst gestopt en daarna verwijderd.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-delete.png" width="900" alt="Docker container verwijderen">
 
 ---
 
-# Installatie van Docker Desktop
+# Docker Desktop installeren
 
-Voor dit project werd Docker Desktop geïnstalleerd op Windows 11.
+Voor deze opdracht heb ik Docker Desktop gebruikt op Windows 11.
 
-Docker Desktop zorgt ervoor dat Docker containers op mijn Windows-computer kunnen worden gebouwd en uitgevoerd.
+Docker Desktop geeft mij een eenvoudige manier om Docker containers en images op Windows te gebruiken en te beheren.
 
 ## Docker Desktop downloaden
 
-Docker Desktop werd eerst gedownload voor Windows.
+Eerst heb ik Docker Desktop voor Windows gedownload.
 
 <img width="770" alt="Docker Desktop downloaden" src="https://github.com/user-attachments/assets/51994e8d-d885-4665-bb44-1bfbd1948594">
 
@@ -157,9 +209,17 @@ Docker Desktop werd eerst gedownload voor Windows.
 
 ## Docker configureren
 
-Tijdens de installatie werd Docker Desktop ingesteld om gebruik te maken van **WSL 2**.
+Tijdens de installatie werd Docker ingesteld om WSL 2 te gebruiken.
 
-WSL staat voor Windows Subsystem for Linux. Hierdoor kunnen Linux-omgevingen binnen Windows worden uitgevoerd. Dit is nuttig omdat veel Docker containers gebaseerd zijn op Linux.
+WSL staat voor:
+
+```text
+Windows Subsystem for Linux
+```
+
+Hiermee kan Windows Linux-omgevingen uitvoeren.
+
+Dat is handig omdat veel Docker images gebaseerd zijn op Linux.
 
 <img width="508" alt="Docker Desktop configuratie" src="https://github.com/user-attachments/assets/7e48ccd4-238d-4e47-907c-3e0b5f59715a">
 
@@ -167,9 +227,11 @@ WSL staat voor Windows Subsystem for Linux. Hierdoor kunnen Linux-omgevingen bin
 
 ## Installatie voltooid
 
-Na de installatie kon Docker Desktop succesvol worden gestart.
+Na de installatie kon Docker Desktop correct gestart worden.
 
 <img width="1020" alt="Docker Desktop geïnstalleerd" src="https://github.com/user-attachments/assets/e2918b51-d600-4c16-bf8c-114ccd205935">
+
+Daarna heb ik Docker getest door containers en images lokaal uit te voeren.
 
 ---
 
@@ -177,15 +239,15 @@ Na de installatie kon Docker Desktop succesvol worden gestart.
 
 ## Wat is een Dockerfile?
 
-Een Dockerfile is een tekstbestand met instructies waarmee Docker automatisch een image kan bouwen.
+Een Dockerfile is een tekstbestand waarin staat hoe Docker een image moet bouwen.
 
-In de Dockerfile wordt bijvoorbeeld bepaald:
+In zo'n bestand kan ik bijvoorbeeld aangeven:
 
-- welk basisimage gebruikt wordt;
-- welke bestanden naar het image gekopieerd worden;
-- welke poort door de applicatie gebruikt wordt.
+- welk bestaand image als basis gebruikt wordt
+- welke bestanden gekopieerd moeten worden
+- welke poort de applicatie gebruikt
 
-Voor mijn Docker Basics-demo heb ik de volgende Dockerfile gemaakt:
+Voor mijn demo heb ik deze Dockerfile gemaakt:
 
 ```dockerfile
 FROM nginx:alpine
@@ -197,39 +259,43 @@ EXPOSE 80
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/dockerfile.png" width="700" alt="Dockerfile">
 
-## Uitleg van mijn Dockerfile
+---
 
-### FROM
+# Uitleg van mijn Dockerfile
+
+## FROM
 
 ```dockerfile
 FROM nginx:alpine
 ```
 
-`FROM` bepaalt welk bestaand Docker image als basis wordt gebruikt.
+Hiermee gebruik ik het Nginx-image als basis.
 
-Voor mijn demo gebruik ik `nginx:alpine`.
+Nginx is een webserver.
 
-Nginx is een webserver en de Alpine-versie is een relatief kleine Linux-gebaseerde image.
+Ik gebruik de Alpine-variant omdat deze relatief klein is.
 
-### COPY
+---
+
+## COPY
 
 ```dockerfile
 COPY index.html /usr/share/nginx/html/index.html
 ```
 
-Met `COPY` wordt mijn lokale `index.html`-bestand naar het Docker image gekopieerd.
+Hiermee kopieer ik mijn eigen `index.html` naar de map waar Nginx de bestanden van de website verwacht.
 
-`/usr/share/nginx/html/` is de standaard locatie waar Nginx de bestanden van een website verwacht.
+---
 
-### EXPOSE
+## EXPOSE
 
 ```dockerfile
 EXPOSE 80
 ```
 
-`EXPOSE 80` geeft aan dat de applicatie in de container gebruikmaakt van poort 80.
+Hiermee geef ik aan dat de webserver in de container poort `80` gebruikt.
 
-Bij het starten van de container heb ik deze poort gekoppeld aan poort 8080 van mijn computer.
+Wanneer ik de container start, koppel ik deze poort aan poort `8080` van mijn computer.
 
 ---
 
@@ -237,11 +303,11 @@ Bij het starten van de container heb ik deze poort gekoppeld aan poort 8080 van 
 
 ## Wat is Docker Compose?
 
-Docker Compose maakt het mogelijk om de configuratie van één of meerdere Docker services in een YAML-bestand te beschrijven.
+Met Docker Compose kan ik de configuratie van containers in een YAML-bestand opslaan.
 
-In plaats van telkens een lang `docker run`-commando te gebruiken, kan de configuratie in een `compose.yaml`-bestand worden opgeslagen.
+Daardoor hoef ik niet telkens een lang `docker run`-commando opnieuw te typen.
 
-Voor mijn Docker Basics-demo heb ik het volgende bestand gebruikt:
+Voor mijn demo heb ik dit `compose.yaml`-bestand gebruikt:
 
 ```yaml
 services:
@@ -253,17 +319,21 @@ services:
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/compose-yaml.png" width="700" alt="Docker Compose configuratie">
 
-## Uitleg van compose.yaml
+---
 
-### services
+# Uitleg van compose.yaml
+
+## services
 
 ```yaml
 services:
 ```
 
-Onder `services` worden de containers of applicaties beschreven die Docker Compose moet beheren.
+Hieronder worden de services beschreven die Docker Compose moet beheren.
 
-### web
+---
+
+## web
 
 ```yaml
 web:
@@ -271,24 +341,28 @@ web:
 
 `web` is de naam die ik aan mijn service heb gegeven.
 
-### build
+---
+
+## build
 
 ```yaml
 build: .
 ```
 
-`build: .` betekent dat Docker Compose het Docker image moet bouwen met de Dockerfile uit de huidige map.
+Hiermee geef ik aan dat Docker Compose een image moet bouwen met de Dockerfile uit de huidige map.
 
-### ports
+---
+
+## ports
 
 ```yaml
 ports:
   - "8080:80"
 ```
 
-Hier wordt poort `8080` van mijn computer gekoppeld aan poort `80` van de container.
+Hiermee wordt poort `8080` van mijn computer gekoppeld aan poort `80` van de container.
 
-Daardoor kan ik de website openen via:
+Daardoor blijft de pagina bereikbaar via:
 
 ```text
 http://localhost:8080
@@ -296,61 +370,99 @@ http://localhost:8080
 
 ---
 
-## Docker Compose starten
+# Docker Compose starten
 
-Ik heb de Compose-configuratie gestart met:
+Ik startte mijn Compose-configuratie met:
 
 ```bash
 docker compose up -d
 ```
 
-- `up` maakt en start de services uit het Compose-bestand.
-- `-d` zorgt ervoor dat de containers op de achtergrond blijven draaien.
+`up` zorgt ervoor dat de services aangemaakt en gestart worden.
 
-Tijdens het uitvoeren bouwde Docker Compose automatisch mijn image, maakte het een Docker-netwerk aan en startte het de container.
+`-d` zorgt ervoor dat ze op de achtergrond blijven draaien.
+
+Tijdens deze stap bouwde Docker Compose mijn image, maakte het netwerk aan en startte het de container.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-compose.png" width="900" alt="Docker Compose uitvoeren">
 
-## Docker Compose controleren
+---
 
-De actieve Compose-services kunnen gecontroleerd worden met:
+# Status van Docker Compose controleren
+
+Daarna controleerde ik de service met:
 
 ```bash
 docker compose ps
 ```
 
-Hiermee kon ik controleren dat mijn webservice actief was en dat de poortmapping `8080:80` correct ingesteld was.
+Hier kon ik zien dat de webservice actief was en dat de poortmapping correct ingesteld was.
 
 ---
 
-## Docker Compose stoppen
+# Docker Compose stoppen
 
-Om alle containers en netwerken van deze Compose-configuratie te stoppen en op te ruimen gebruikte ik:
+Om alles opnieuw te stoppen gebruikte ik:
 
 ```bash
 docker compose down
 ```
 
-`docker compose down` stopt de containers die door Compose werden gestart en verwijdert ook het bijbehorende Compose-netwerk.
+Dit stopt en verwijdert de containers die door deze Compose-configuratie gestart werden.
+
+Ook het bijhorende Compose-netwerk wordt verwijderd.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-down.png" width="900" alt="Docker Compose down">
 
 ---
 
+# Verschil tussen Docker run en Docker Compose
+
+Voor deze kleine demo kon ik de container rechtstreeks starten met:
+
+```bash
+docker run
+```
+
+Dat werkt goed wanneer ik maar één eenvoudige container nodig heb.
+
+Docker Compose is handiger wanneer ik de configuratie in een bestand wil bewaren of meerdere services samen wil beheren.
+
+Bij mijn CMS- en MongoDB-opdrachten was Compose bijvoorbeeld handig omdat daar meerdere containers samen moesten werken.
+
+---
+
 # Resultaat
 
-Met deze demo heb ik een eenvoudige HTML-pagina:
+Voor deze Docker Basics-demo heb ik:
 
-1. in een eigen Docker image geplaatst;
-2. met een Dockerfile gebouwd;
-3. als container gestart;
-4. via poort `8080` bereikbaar gemaakt;
-5. en dezelfde configuratie daarna ook met Docker Compose uitgevoerd.
+- een eigen HTML-pagina gemaakt
+- een Dockerfile gemaakt
+- een Docker-image gebouwd
+- een container gestart
+- poortmapping gebruikt
+- de container gestopt en verwijderd
+- Docker Compose gebruikt
+- en gecontroleerd dat de webpagina vanuit de container werkte
 
-De werkende pagina was bereikbaar via:
+De pagina was bereikbaar via:
 
 ```text
 http://localhost:8080
 ```
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/basis-demo.png" width="700" alt="Werkende Docker Basics demo">
+
+---
+
+# Besluit
+
+Met deze opdracht heb ik de basis van Docker praktisch getest.
+
+Ik heb geleerd wat het verschil is tussen een Docker image en een container en hoe ik zelf een image kan bouwen met een Dockerfile.
+
+Daarnaast heb ik containers leren starten, controleren, stoppen en verwijderen.
+
+Met Docker Compose heb ik dezelfde configuratie daarna in een YAML-bestand gezet.
+
+Daardoor hoef ik de volledige configuratie niet telkens opnieuw als een lang commando in te voeren.
