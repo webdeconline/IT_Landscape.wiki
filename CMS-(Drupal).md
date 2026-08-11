@@ -22,7 +22,16 @@ Enkele eigenschappen van Drupal:
 Drupal kan gebruikt worden voor kleine websites, maar ook voor grotere websites van bijvoorbeeld bedrijven en organisaties.
 
 ---
-
+## Waarom heb ik Drupal gekozen?
+Ik heb Drupal gekozen omdat ik makkelijk contenttypes , velden en themes mee kan maken. Voor deze opdracht was het hading om mijn cv in Drupal te bouwen en te gebruiken via Docker Compose.
+## Belangrijke Drupal-concepten
+**Contenttypes:** bepalen welke soort inhoud je kunt maken.
+**Velden:** extra gegevens die je aan de content kan toevoegen.
+**Editor:** hiermee kan ik inhoud aanpassen.
+**Modules:** voegen extra functies toe.
+**Themes:** bepalen hoe de website eruitziet.
+**PHP:** Drupal is geschreven in PHP.
+---
 # Opstelling met Docker Compose
 
 Voor deze opdracht heb ik Drupal samen met MariaDB in Docker-containers uitgevoerd.
