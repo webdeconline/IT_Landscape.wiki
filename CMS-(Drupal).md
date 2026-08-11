@@ -41,6 +41,7 @@ services:
       - db
     volumes:
       - drupal_sites:/var/www/html/sites
+      - ./themes/it_landscape_cv:/opt/drupal/web/themes/custom/it_landscape_cv
 
   db:
     image: mariadb:latest
@@ -136,16 +137,19 @@ Voor deze schoolopdracht heb ik eenvoudige testwachtwoorden gebruikt.
 
 # Persistente opslag
 
-Ik heb ook volumes toegevoegd zodat mijn Drupal-site niet verdwijnt wanneer de containers opnieuw worden aangemaakt.
-
+Ik heb ook volumes toegevoegd zodat belangrijke gegevens niet verdwijnen als ik de containers opnieuw aanmaak.
 Voor Drupal gebruik ik:
 
 ```yaml
 volumes:
   - drupal_sites:/var/www/html/sites
+  - ./themes/it_landscape_cv:/opt/drupal/web/themes/custom/it_landscape_cv
 ```
 
-Hiermee wordt de Drupal `sites`-map bewaard.
+drupal_sites= het bewaart de Drupal sites map en in deze map staan er onder andere configuratiebestanden die bij de Drupal installatie horen.
+
+./themes/it_landscape_cv= dit is mijn custom theme map en die word gekoppeld aan /opt/drupal/web/themes/custom/it_landscape_cv  in de Drupal container en zo kan Drupal mijn eigen gemaakte theme vinden en gebruiken 
+
 
 Voor MariaDB gebruik ik:
 
@@ -154,11 +158,11 @@ volumes:
   - drupal_db:/var/lib/mysql
 ```
 
-MariaDB bewaart zijn databasebestanden in `/var/lib/mysql`.
+MariaDB: het bewaart de databestanden in /var/lib/mysql
 
-Het volume `drupal_db` zorgt ervoor dat de database buiten de container blijft bestaan.
+Het volume `drupal_db` zorgt ervoor dat de database buiten de container blijft bestaan. Als ik containers verwijder en opnieuw aanmaak dan is de data nog altijd zichtbaar en niet mee verwijdert.
 
-Onderaan het Compose-bestand worden de volumes aangemaakt:
+Onderaan het Compose bestand worden de volumes aangemaakt:
 
 ```yaml
 volumes:
@@ -405,7 +409,61 @@ De tussenkoppen heb ik duidelijker gemaakt met HTML-opmaak en de onderdelen staa
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/cv-resultaat.png" width="800" alt="Eindresultaat persoonlijke CV in Drupal">
 
 ---
+# Custom theme voor mijn CV
 
+Voor mijn CV heb ik ook een eigen Drupal theme gemaakt.
+
+De map van de theme staat in mijn project onder:
+
+```text
+CMS/themes/it_landscape_cv
+```
+De belangrijkste bestanden zijn:
+
+```text
+it_landscape_cv.info.yml
+it_landscape_cv.libraries.yml
+css/style.css
+```
+
+In deze bestanden bevind zich de configuratie van de theme en de koppeling naar mijn css bestand.
+
+## Theme beschikbaar maken in Docker
+
+Om mijn eigen theme te kunnen gebruiken heb ik deze map gekoppeld aan de Drupal container:
+
+```yaml
+- ./themes/it_landscape_cv:/opt/drupal/web/themes/custom/it_landscape_cv
+```
+## Theme activeren
+
+Daarna ben ik in Drupal naar:
+
+```text
+Uiterlijk
+```
+
+gegaan.
+
+Daar verscheen mijn theme:
+
+```text
+IT Landscape CV
+```
+Ik heb dat dit theme geinstalleerd en als standardtheme gezet.
+
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/custom-theme-active.png" width="900" alt="IT Landscape CV als standaardtheme">
+
+
+## Resultaat met custom theme
+
+Na het activeren van het theme werd mijn CV met mijn eigen gemaakte stijl weergegeven.
+
+Ik heb via CSS de opmaak van de tekst, tussenkoppen, marges en lijsten aangepast.
+
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/cv-custom-theme.png" width="800" alt="CV met eigen Drupal theme">
+
+---
 # Testen of de data bewaard blijft
 
 Ik wilde ook controleren of mijn CV niet zou verdwijnen wanneer de containers opnieuw worden gemaakt.
