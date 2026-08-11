@@ -421,7 +421,10 @@ Bijvoorbeeld:
 ```
 
 ---
+## BSON
 
+MongoDB bewaart documenten intern in BSON-formaat. BSON lijkt op JSON, maar ondersteunt extra datatypes die handig zijn voor databases.
+---
 ## _id
 
 MongoDB geeft standaard elk document een uniek `_id`.
