@@ -8,35 +8,37 @@
 
 CI/CD staat voor **Continuous Integration** en **Continuous Delivery / Deployment**.
 
-Continuous Integration betekent dat wijzigingen aan de broncode regelmatig worden samengevoegd en automatisch gecontroleerd of gebouwd.
+Bij Continuous Integration worden wijzigingen aan de code regelmatig samengevoegd en automatisch gecontroleerd of gebouwd.
 
-Continuous Delivery of Deployment gaat een stap verder en automatiseert het beschikbaar maken of publiceren van een nieuwe versie van de software.
+Continuous Delivery of Deployment gaat nog een stap verder. Hierbij kan een nieuwe versie van de software automatisch klaargezet of gepubliceerd worden.
 
-Het doel van CI/CD is om software sneller, consistenter en met minder manuele handelingen te bouwen en publiceren.
+Het voordeel hiervan is dat er minder handmatig werk nodig is en dat fouten sneller opgemerkt kunnen worden.
 
-Voordelen van CI/CD:
+Enkele voordelen van CI/CD:
 
 - Minder manuele stappen
-- Snellere builds en deployments
-- Minder kans op menselijke fouten
-- Automatische builds bij wijzigingen
-- Reproduceerbare builds
-- Betere samenwerking binnen teams
+- Snellere builds
+- Minder kans op fouten
+- Automatische uitvoering bij wijzigingen
+- Hetzelfde buildproces kan telkens opnieuw gebruikt worden
+- Handig wanneer meerdere mensen aan hetzelfde project werken
 
 ---
 
 # Opdracht
 
-Voor dit onderdeel werd een eenvoudige webapplicatie gemaakt en verpakt in een Docker-image.
+Voor dit onderdeel heb ik een eenvoudige webpagina gemaakt en deze in een Docker-image geplaatst.
 
-Met behulp van GitHub Actions wordt bij een wijziging op de `main`-branch automatisch:
+Daarna heb ik GitHub Actions gebruikt om het Docker-image automatisch te bouwen en te publiceren.
 
-1. de repository opgehaald;
-2. ingelogd op GitHub Container Registry;
-3. een Docker-image gebouwd;
-4. het Docker-image gepubliceerd naar GitHub Container Registry.
+Wanneer ik iets naar de `main`-branch push, gebeurt automatisch het volgende:
 
-Daarna kan het gepubliceerde image opnieuw worden gedownload en als container worden uitgevoerd.
+1. GitHub haalt mijn repository op
+2. De workflow logt in op GitHub Container Registry
+3. Er wordt een Docker-image gebouwd
+4. Het image wordt gepubliceerd naar GitHub Container Registry
+
+Daarna kan ik het gepubliceerde image opnieuw downloaden en lokaal uitvoeren.
 
 ---
 
@@ -56,15 +58,19 @@ IT_Landscape
     └── index.html
 ```
 
-Het workflowbestand staat in `.github/workflows`.
+Het workflowbestand staat in:
 
-GitHub Actions gebruikt deze map om workflowbestanden te vinden en automatisch uit te voeren.
+```text
+.github/workflows
+```
+
+GitHub Actions zoekt in deze map naar workflows die automatisch uitgevoerd moeten worden.
 
 ---
 
-# Applicatie
+# HTML-pagina
 
-Voor de demonstratie werd een eenvoudige HTML-pagina gemaakt.
+Voor de test heb ik een eenvoudige HTML-pagina gemaakt.
 
 ## index.html
 
@@ -83,11 +89,13 @@ Voor de demonstratie werd een eenvoudige HTML-pagina gemaakt.
 
 <img width="697" alt="CI/CD HTML-pagina" src="https://github.com/user-attachments/assets/d8cffc8d-b40a-4046-81e8-2a72a155ede8">
 
+De pagina is bewust eenvoudig gehouden. Voor deze opdracht was het vooral belangrijk om aan te tonen dat het Docker-image automatisch gebouwd en gepubliceerd kan worden.
+
 ---
 
 # Dockerfile
 
-Voor de applicatie werd een Dockerfile gemaakt.
+Om de HTML-pagina in een container te laten draaien heb ik deze Dockerfile gebruikt:
 
 ```dockerfile
 FROM nginx:alpine
@@ -99,45 +107,43 @@ EXPOSE 80
 
 <img width="597" alt="CI/CD Dockerfile" src="https://github.com/user-attachments/assets/616046b7-fb91-4d7f-a71b-6b153fc9d128">
 
-## Uitleg van de Dockerfile
+## Uitleg
 
-### Base image
+Met:
 
 ```dockerfile
 FROM nginx:alpine
 ```
 
-Hiermee wordt een lichte Nginx-image op basis van Alpine Linux gebruikt.
+gebruik ik Nginx als webserver. De Alpine-versie is een kleine en lichte versie van het image.
 
-Nginx wordt gebruikt als webserver voor de HTML-pagina.
-
-### HTML-bestand kopiëren
+Daarna wordt mijn HTML-bestand naar de webmap van Nginx gekopieerd:
 
 ```dockerfile
 COPY index.html /usr/share/nginx/html/index.html
 ```
 
-Hiermee wordt `index.html` gekopieerd naar de standaard webmap van Nginx.
-
-### Poort
+Tot slot wordt poort `80` gebruikt:
 
 ```dockerfile
 EXPOSE 80
 ```
 
-Hiermee wordt aangegeven dat de applicatie in de container HTTP-verkeer gebruikt via poort `80`.
+Via deze poort kan Nginx de webpagina aanbieden.
 
 ---
 
-# Docker-image lokaal bouwen
+# Docker-image lokaal testen
 
-Voordat de automatische pipeline werd gebruikt, werd de Docker-image lokaal gebouwd en getest.
+Voordat ik GitHub Actions gebruikte, heb ik eerst gecontroleerd of mijn Dockerfile lokaal werkte.
+
+Ik bouwde het image met:
 
 ```bash
 docker build -t cicd-demo .
 ```
 
-Hiermee wordt vanuit de Dockerfile een image gebouwd met de naam:
+Hierbij krijgt het image de naam:
 
 ```text
 cicd-demo
@@ -147,59 +153,41 @@ cicd-demo
 
 ---
 
-# Container lokaal starten
+# Container starten
 
-De lokaal gebouwde image werd gestart met:
+Daarna heb ik een container gestart met:
 
 ```bash
 docker run -d -p 8083:80 --name cicd-demo-container cicd-demo
 ```
 
-Hierbij wordt poort:
+Poort `8083` van mijn computer wordt hierbij gekoppeld aan poort `80` van de container.
 
-```text
-8083
-```
-
-van de computer gekoppeld aan poort:
-
-```text
-80
-```
-
-van de container.
-
-De optie:
-
-```text
--d
-```
-
-zorgt ervoor dat de container op de achtergrond blijft draaien.
+De optie `-d` zorgt ervoor dat de container op de achtergrond blijft draaien.
 
 ---
 
 # Lokaal resultaat
 
-Na het starten van de container werd de applicatie geopend via:
+Na het starten van de container kon ik de pagina openen via:
 
 ```text
 http://localhost:8083
 ```
 
-De webpagina werd succesvol weergegeven.
+De pagina werd correct weergegeven.
 
 <img width="393" alt="CI/CD lokale webpagina" src="https://github.com/user-attachments/assets/a251787c-4bbb-4459-9a07-6995e50c2e33">
 
-Hiermee werd eerst lokaal gecontroleerd of de Dockerfile en applicatie correct werkten voordat de automatische pipeline werd gebruikt.
+Op deze manier wist ik dat de Dockerfile en mijn HTML-pagina correct werkten voordat ik de automatische workflow ging gebruiken.
 
 ---
 
-# GitHub Actions Workflow
+# GitHub Actions workflow
 
-Voor het automatisch bouwen en publiceren van de Docker-image werd GitHub Actions gebruikt.
+Voor het automatisch bouwen en publiceren van het Docker-image heb ik GitHub Actions gebruikt.
 
-Het workflowbestand staat in:
+Het workflowbestand staat hier:
 
 ```text
 .github/workflows/docker-publish.yml
@@ -246,7 +234,7 @@ jobs:
 
 # Uitleg van de workflow
 
-## Trigger
+## Wanneer wordt de workflow gestart?
 
 ```yaml
 on:
@@ -255,21 +243,19 @@ on:
       - main
 ```
 
-De workflow wordt automatisch uitgevoerd wanneer nieuwe wijzigingen naar de `main`-branch worden gepusht.
+Dit betekent dat de workflow automatisch wordt uitgevoerd wanneer er iets naar de `main`-branch wordt gepusht.
 
-Daardoor hoeft de Docker-image niet telkens handmatig gebouwd en gepubliceerd te worden.
+Ik moet het Docker-image dus niet elke keer zelf opnieuw bouwen en publiceren.
 
 ---
 
-## Runner
+## GitHub Actions runner
 
 ```yaml
 runs-on: ubuntu-latest
 ```
 
-De workflow wordt uitgevoerd op een tijdelijke Ubuntu-runner die door GitHub Actions beschikbaar wordt gesteld.
-
-Op deze omgeving worden de verschillende stappen van de workflow uitgevoerd.
+GitHub voert de workflow uit op een Ubuntu-machine die tijdelijk voor de workflow wordt aangemaakt.
 
 ---
 
@@ -281,73 +267,66 @@ permissions:
   packages: write
 ```
 
-De workflow krijgt:
+De workflow moet de inhoud van mijn repository kunnen lezen.
 
-- leesrechten op de inhoud van de repository;
-- schrijfrechten voor GitHub Packages.
-
-De schrijfrechten zijn nodig om het Docker-image naar GitHub Container Registry te kunnen publiceren.
+Daarnaast heeft hij schrijfrechten nodig voor packages, omdat het Docker-image naar GitHub Container Registry wordt gestuurd.
 
 ---
 
-## Repository ophalen
+## Code ophalen
 
 ```yaml
 - name: Checkout code
   uses: actions/checkout@v4
 ```
 
-Met `actions/checkout` wordt de broncode van de repository opgehaald en beschikbaar gemaakt op de GitHub Actions-runner.
+Deze stap haalt mijn repository op zodat de volgende stappen de Dockerfile en andere bestanden kunnen gebruiken.
 
 ---
 
-## Inloggen op GitHub Container Registry
+## Inloggen bij GitHub Container Registry
 
 ```yaml
 - name: Login to GitHub Container Registry
   uses: docker/login-action@v3
 ```
 
-De workflow logt in op:
+Hiermee logt de workflow in bij:
 
 ```text
 ghcr.io
 ```
 
-Als gebruikersnaam wordt gebruikt:
+Als gebruikersnaam wordt mijn GitHub-account gebruikt:
 
 ```yaml
 ${{ github.actor }}
 ```
 
-Dit verwijst naar het GitHub-account dat de workflow uitvoert.
-
-Voor authenticatie wordt gebruikt:
+Voor het wachtwoord wordt de automatisch beschikbare GitHub-token gebruikt:
 
 ```yaml
 ${{ secrets.GITHUB_TOKEN }}
 ```
 
-GitHub maakt deze token automatisch beschikbaar tijdens de workflow.
-
-Hierdoor hoeft geen persoonlijk wachtwoord of persoonlijke access token rechtstreeks in het workflowbestand opgeslagen te worden.
+Hierdoor hoef ik mijn eigen wachtwoord niet in het workflowbestand te zetten.
 
 ---
 
 ## Docker-image bouwen en publiceren
+
+De laatste belangrijke stap is:
 
 ```yaml
 - name: Build and Push Image
   uses: docker/build-push-action@v5
 ```
 
-De buildcontext is:
+De map `CICD` wordt gebruikt als buildcontext:
 
 ```yaml
 context: ./CICD
 ```
-
-Hiermee wordt aangegeven dat de Dockerfile en applicatiebestanden uit de map `CICD` gebruikt worden.
 
 Met:
 
@@ -355,9 +334,9 @@ Met:
 push: true
 ```
 
-wordt het gebouwde Docker-image na een succesvolle build automatisch gepubliceerd.
+wordt het image na een succesvolle build automatisch gepubliceerd.
 
-De image krijgt de naam:
+Het image wordt gepubliceerd als:
 
 ```text
 ghcr.io/webdeconline/it_landscape:latest
@@ -365,26 +344,26 @@ ghcr.io/webdeconline/it_landscape:latest
 
 ---
 
-# GitHub Actions resultaat
+# Resultaat in GitHub Actions
 
-Na een push naar de `main`-branch werd de workflow automatisch uitgevoerd.
+Na een push naar `main` werd de workflow automatisch gestart.
 
-Tijdens de workflow werden onder andere de volgende stappen uitgevoerd:
+De workflow voerde onder andere deze stappen uit:
 
 1. Repository ophalen
-2. Inloggen op GitHub Container Registry
+2. Inloggen bij GitHub Container Registry
 3. Docker-image bouwen
 4. Docker-image publiceren
 
 <img width="1377" alt="Geslaagde GitHub Actions workflow" src="https://github.com/user-attachments/assets/dae9929b-b395-4cda-93c3-bf95b622f910">
 
-De groene status geeft aan dat de workflow succesvol is afgerond.
+De workflow werd succesvol afgerond.
 
 ---
 
 # GitHub Container Registry
 
-Na een succesvolle workflow werd het Docker-image gepubliceerd naar GitHub Container Registry.
+Na het uitvoeren van de workflow stond het Docker-image in GitHub Container Registry.
 
 De naam van het image is:
 
@@ -396,65 +375,53 @@ ghcr.io/webdeconline/it_landscape:latest
 
 <img width="600" alt="GitHub Container Registry image" src="https://github.com/user-attachments/assets/fb696a6f-278d-4e2d-a056-0ffa2281e919">
 
-Hiermee is het Docker-image beschikbaar als herbruikbaar artifact.
+Hiermee wist ik dat de workflow het image daadwerkelijk naar GitHub had gepubliceerd.
 
 ---
 
-# Gepubliceerde image downloaden
+# Image opnieuw downloaden en testen
 
-Om te controleren of het gepubliceerde image werkelijk bruikbaar was, werd het opnieuw gedownload vanuit GitHub Container Registry.
+Ik wilde ook controleren of het gepubliceerde image echt opnieuw gebruikt kon worden.
 
-Hiervoor werd het volgende commando gebruikt:
+Daarom heb ik het image rechtstreeks uit GitHub Container Registry gedownload:
 
 ```bash
 docker pull ghcr.io/webdeconline/it_landscape:latest
 ```
 
-Docker kon het image succesvol downloaden.
+De download werd succesvol uitgevoerd.
 
-Daarna werd rechtstreeks vanuit het gedownloade GHCR-image een nieuwe container gestart:
+Daarna heb ik rechtstreeks vanuit dat image een nieuwe container gestart:
 
 ```bash
 docker run -d -p 8084:80 --name cicd-ghcr-test ghcr.io/webdeconline/it_landscape:latest
 ```
 
-De container gebruikt hierbij poort:
+Ik gebruikte hiervoor poort `8084`.
 
-```text
-8084
-```
-
-op de computer en poort:
-
-```text
-80
-```
-
-in de container.
-
-Met:
+Daarna controleerde ik de container met:
 
 ```bash
 docker ps
 ```
 
-werd gecontroleerd dat de container actief was.
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CICD/Screenshots/ghcr-pull-run.png" width="900" alt="Docker image uit GitHub Container Registry downloaden en starten">
 
-<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CICD/Screenshots/ghcr-pull-run.png" width="900" alt="Docker image downloaden vanuit GHCR en container starten">
-
-In de uitvoer is te zien dat:
-
-```text
-ghcr.io/webdeconline/it_landscape:latest
-```
-
-wordt gebruikt door de container:
+Hier is te zien dat container:
 
 ```text
 cicd-ghcr-test
 ```
 
-met de poortmapping:
+actief is en het image:
+
+```text
+ghcr.io/webdeconline/it_landscape:latest
+```
+
+gebruikt.
+
+De poortmapping is:
 
 ```text
 8084 -> 80
@@ -462,92 +429,84 @@ met de poortmapping:
 
 ---
 
-# Resultaat van het gepubliceerde image
+# Eindresultaat
 
-Vervolgens werd de applicatie geopend via:
+Als laatste heb ik de container geopend via:
 
 ```text
 http://localhost:8084
 ```
 
-De webpagina werd opnieuw succesvol weergegeven.
+De pagina verscheen opnieuw correct.
 
-<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CICD/Screenshots/ghcr-resultaat.png" width="700" alt="CI/CD applicatie gestart vanuit GitHub Container Registry">
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CICD/Screenshots/ghcr-resultaat.png" width="700" alt="CI/CD applicatie vanuit GitHub Container Registry">
 
-Op de pagina wordt weergegeven:
+Op de pagina staat:
 
 ```text
 IT Landscape CI/CD Demo
 Docker Image gepubliceerd via GitHub Actions.
 ```
 
-Hiermee werd aangetoond dat het Docker-image dat door GitHub Actions gebouwd en gepubliceerd werd ook werkelijk opnieuw kan worden gedownload en uitgevoerd.
+Dit toont aan dat het image dat door GitHub Actions werd gebouwd en gepubliceerd ook werkelijk opnieuw gebruikt kan worden.
 
 ---
 
-# Volledige CI/CD-flow
+# Volledige werking
 
-De volledige workflow van broncode tot werkende container ziet er als volgt uit:
+De volledige werkwijze ziet er uiteindelijk als volgt uit:
 
 ```text
 Code aanpassen
       ↓
-Git commit
+Commit maken
       ↓
 Push naar main
       ↓
-GitHub Actions wordt gestart
+GitHub Actions start
       ↓
-Repository wordt opgehaald
+Docker-image bouwen
       ↓
-Login bij GitHub Container Registry
+Image naar GHCR sturen
       ↓
-Docker-image wordt gebouwd
-      ↓
-Docker-image wordt gepubliceerd
-      ↓
-Image beschikbaar op ghcr.io
-      ↓
-docker pull
+Docker pull
       ↓
 Container starten
       ↓
-Werkende webapplicatie
+Webpagina openen
 ```
 
-Hiermee werd de volledige keten getest.
+Hiermee heb ik de volledige flow getest.
 
 ---
 
-# CI en CD in deze opdracht
+# CI en CD in mijn opdracht
 
 ## Continuous Integration
 
-Het CI-gedeelte bestaat uit het automatisch uitvoeren van de Docker-build wanneer nieuwe code naar de `main`-branch wordt gepusht.
+Het CI-gedeelte is vooral het automatisch bouwen van het Docker-image nadat er code naar `main` wordt gepusht.
 
-De workflow haalt de broncode op en probeert automatisch een nieuw image te bouwen.
-
-Hierdoor wordt snel duidelijk wanneer een wijziging ervoor zorgt dat de Docker-build niet meer werkt.
+Als de Docker-build zou mislukken, is dit zichtbaar in GitHub Actions.
 
 ## Continuous Delivery
 
-Het CD-gedeelte in deze opdracht bestaat uit het automatisch publiceren van het succesvol gebouwde Docker-image naar GitHub Container Registry.
+Het CD-gedeelte is het automatisch publiceren van het gebouwde Docker-image naar GitHub Container Registry.
 
-De applicatie wordt in deze opdracht niet automatisch naar een productieserver uitgerold.
+In deze opdracht wordt de website niet automatisch op een echte productieserver geplaatst.
 
-In plaats daarvan wordt een uitvoerbaar container-image opgeleverd dat daarna op een computer of server kan worden gedownload en gestart.
+Het resultaat van de pipeline is een Docker-image dat daarna bijvoorbeeld op een server kan worden gedownload en gestart.
 
 ---
 
 # Handige commando's
 
-## Docker-image lokaal bouwen
+## Lokaal image bouwen
 
 ```bash
 docker build -t cicd-demo ./CICD
 ```
 
-## Docker-images bekijken
+## Images bekijken
 
 ```bash
 docker images
@@ -559,7 +518,7 @@ docker images
 docker ps
 ```
 
-## GHCR-image downloaden
+## Image uit GHCR downloaden
 
 ```bash
 docker pull ghcr.io/webdeconline/it_landscape:latest
@@ -571,13 +530,13 @@ docker pull ghcr.io/webdeconline/it_landscape:latest
 docker run -d -p 8084:80 --name cicd-ghcr-test ghcr.io/webdeconline/it_landscape:latest
 ```
 
-## Testcontainer stoppen
+## Container stoppen
 
 ```bash
 docker stop cicd-ghcr-test
 ```
 
-## Testcontainer verwijderen
+## Container verwijderen
 
 ```bash
 docker rm cicd-ghcr-test
@@ -585,80 +544,71 @@ docker rm cicd-ghcr-test
 
 ---
 
-# Hulp bij problemen
+# Problemen oplossen
 
-Wanneer de GitHub Actions-workflow faalt, controleer ik eerst de logs van de workflow in GitHub.
+Als de workflow niet werkt, controleer ik eerst de foutmelding in GitHub Actions.
 
-Belangrijke punten om te controleren zijn:
+Dingen die ik daarbij kan controleren:
 
 - staat `docker-publish.yml` in `.github/workflows`;
 - staat de Dockerfile in de map `CICD`;
-- is `context: ./CICD` correct;
+- klopt `context: ./CICD`;
 - heeft de workflow `packages: write`;
-- is de GHCR image-tag correct;
-- is de Dockerfile lokaal buildbaar.
+- klopt de naam van het GHCR-image;
+- werkt de Dockerfile lokaal.
 
-De Dockerfile kan lokaal getest worden met:
+De Dockerfile kan lokaal opnieuw getest worden met:
 
 ```bash
 docker build -t cicd-demo ./CICD
 ```
 
-Als het publiceren lukt maar het image lokaal niet gedownload kan worden, kan gecontroleerd worden of het package bestaat in GitHub Container Registry.
-
-Het image kan getest worden met:
+Als het image wel gepubliceerd is maar lokaal niet werkt, kan ik het opnieuw downloaden met:
 
 ```bash
 docker pull ghcr.io/webdeconline/it_landscape:latest
 ```
 
-Daarna kan gecontroleerd worden of de container draait:
+Daarna controleer ik met:
 
 ```bash
 docker ps
 ```
 
+of de container effectief actief is.
+
 ---
 
 # Besluit
 
-Met GitHub Actions werd een automatische CI/CD-pipeline opgezet.
+Voor dit onderdeel heb ik GitHub Actions gebruikt om een eenvoudige CI/CD-pipeline op te zetten.
 
-Bij een push naar de `main`-branch wordt:
+Wanneer ik wijzigingen naar de `main`-branch push, wordt automatisch een Docker-image gebouwd en gepubliceerd naar GitHub Container Registry.
 
-- de repository automatisch opgehaald;
-- de Docker-image automatisch gebouwd;
-- ingelogd op GitHub Container Registry;
-- en het gebouwde Docker-image automatisch gepubliceerd.
-
-De gepubliceerde image is beschikbaar als:
+Het gepubliceerde image is:
 
 ```text
 ghcr.io/webdeconline/it_landscape:latest
 ```
 
-Om de volledige pipeline te controleren, werd dit image daarna opnieuw vanuit GitHub Container Registry gedownload met `docker pull`.
+Daarna heb ik het image opnieuw gedownload met `docker pull` en er een nieuwe container mee gestart.
 
-Vervolgens werd rechtstreeks vanuit dit gepubliceerde image een nieuwe container gestart.
-
-De applicatie was daarna succesvol bereikbaar via:
+De webpagina was vervolgens bereikbaar via:
 
 ```text
 http://localhost:8084
 ```
 
-Hiermee werd de volledige keten van broncode tot gepubliceerd en uitvoerbaar Docker-image succesvol getest.
+Hiermee heb ik gecontroleerd dat niet alleen de GitHub Actions-workflow succesvol is, maar ook dat het gepubliceerde Docker-image werkelijk bruikbaar is.
 
-De volledige flow is:
+De volledige flow die ik heb getest is:
 
 ```text
 Git push
 → GitHub Actions
 → Docker-image bouwen
-→ Publiceren naar GitHub Container Registry
-→ Docker-image downloaden
+→ Image publiceren naar GHCR
+→ Image downloaden
 → Container starten
-→ Werkende webapplicatie
+→ Webpagina werkt
 ```
-
-Hierdoor is het build- en publicatieproces reproduceerbaar en hoeft het Docker-image niet telkens handmatig gebouwd en gepubliceerd te worden.
