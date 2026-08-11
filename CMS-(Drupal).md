@@ -33,6 +33,15 @@ Ik heb Drupal gekozen omdat ik makkelijk contenttypes , velden en themes mee kan
 - **Modules:** voegen extra functies toe.
 - **Themes:** bepalen hoe de website eruitziet.
 - **PHP:** Drupal is geschreven in PHP.
+## Voorbeelden van websites die Drupal gebruiken
+
+Drupal wordt gebruikt door verschillende grote organisaties. Enkele voorbeelden zijn:
+
+- NASA
+- BBC
+- UNICEF
+- United Nations
+- Harvard University Library
 ---
 # Opstelling met Docker Compose
 
