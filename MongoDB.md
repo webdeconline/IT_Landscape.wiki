@@ -4,41 +4,42 @@
 
 # MongoDB
 
-## Inleiding tot MongoDB
+## Wat is MongoDB?
 
-MongoDB is een NoSQL-database die gegevens opslaat in documenten in plaats van in klassieke tabellen.
+MongoDB is een NoSQL-database.
 
-In tegenstelling tot relationele databases zoals MySQL werkt MongoDB met databases, collections en documenten. De documenten hebben een structuur die sterk lijkt op JSON.
+In plaats van gegevens in tabellen en rijen op te slaan, werkt MongoDB met databases, collections en documenten.
 
-Enkele voordelen van MongoDB:
+Die documenten lijken sterk op JSON-objecten.
+
+Enkele voordelen van MongoDB zijn:
 
 - Flexibele datastructuur
-- Goede prestaties
-- Gemakkelijk schaalbaar
+- Gemakkelijk uit te breiden
 - Geschikt voor grote hoeveelheden data
-- Veel gebruikt in moderne webapplicaties
-- Documenten hoeven niet allemaal exact dezelfde structuur te hebben
+- Goede prestaties
+- Handig voor moderne webapplicaties
+- Documenten binnen dezelfde collection hoeven niet altijd exact dezelfde structuur te hebben
 
-MongoDB wordt onder andere gebruikt voor:
+MongoDB wordt bijvoorbeeld gebruikt voor:
 
 - Webapplicaties
 - Mobiele applicaties
 - Real-time systemen
 - IoT-toepassingen
-- Cloudtoepassingen
-- Applicaties waarbij flexibel gestructureerde gegevens nodig zijn
+- Cloudapplicaties
 
 ---
 
-# MongoDB met Docker Compose
+# MongoDB en Mongo Express met Docker Compose
 
-Voor deze opdracht werden MongoDB en Mongo Express uitgevoerd met Docker Compose.
+Voor deze opdracht heb ik MongoDB en Mongo Express met Docker Compose uitgevoerd.
 
-MongoDB verzorgt de database.
+MongoDB is de database zelf.
 
-Mongo Express is een webinterface waarmee databases, collections en documenten bekeken en beheerd kunnen worden.
+Mongo Express is een webinterface waarmee ik databases, collections en documenten kan bekijken en beheren.
 
-Mijn huidige `docker-compose.yml` ziet er als volgt uit:
+Mijn `docker-compose.yml` ziet er zo uit:
 
 ```yaml
 services:
@@ -73,16 +74,18 @@ volumes:
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/compose-yaml.png" width="900" alt="MongoDB Docker Compose configuratie">
 
-## Uitleg van de configuratie
+---
 
-### MongoDB-service
+# Uitleg van het Compose-bestand
+
+## MongoDB-service
 
 ```yaml
 mongodb:
   image: mongo:latest
 ```
 
-De service `mongodb` gebruikt het officiële MongoDB-image.
+Hiermee gebruik ik het officiële MongoDB-image.
 
 De container krijgt de naam:
 
@@ -90,7 +93,9 @@ De container krijgt de naam:
 container_name: mongodb
 ```
 
-### MongoDB-poort
+---
+
+## Poort van MongoDB
 
 ```yaml
 ports:
@@ -99,9 +104,11 @@ ports:
 
 MongoDB gebruikt standaard poort `27017`.
 
-Hiermee wordt poort `27017` van mijn computer gekoppeld aan poort `27017` van de container.
+Hiermee wordt poort `27017` van mijn computer gekoppeld aan dezelfde poort in de container.
 
-### MongoDB administrator
+---
+
+## Administratoraccount
 
 ```yaml
 environment:
@@ -109,29 +116,31 @@ environment:
   MONGO_INITDB_ROOT_PASSWORD: password123
 ```
 
-Met deze environment-variabelen wordt bij de eerste initialisatie een administratoraccount aangemaakt.
+Met deze instellingen wordt bij de eerste initialisatie een administratoraccount aangemaakt.
 
-Voor deze lokale schoolopdracht worden eenvoudige testgegevens gebruikt. In een productieomgeving zouden wachtwoorden beter via secrets of een `.env`-bestand worden beheerd.
+Voor deze opdracht heb ik eenvoudige testgegevens gebruikt.
 
 ---
 
 # Mongo Express
 
-Mongo Express wordt gebruikt als grafische webinterface voor MongoDB.
+Voor het beheer van MongoDB heb ik Mongo Express gebruikt.
 
 ```yaml
 mongo-express:
   image: mongo-express:latest
 ```
 
-Mongo Express is bereikbaar via:
+De webinterface draait in de container op poort `8081`.
+
+Ik heb die gekoppeld aan poort `8082` op mijn computer:
 
 ```yaml
 ports:
   - "8082:8081"
 ```
 
-Daardoor kan de webinterface geopend worden via:
+Daardoor kan ik Mongo Express openen via:
 
 ```text
 http://localhost:8082
@@ -143,30 +152,30 @@ De verbinding met MongoDB wordt ingesteld met:
 ME_CONFIG_MONGODB_SERVER: mongodb
 ```
 
-`mongodb` is hier de servicenaam van de MongoDB-container.
-
-De twee containers bevinden zich binnen hetzelfde Docker Compose-netwerk en kunnen elkaar daarom via hun servicenaam bereiken.
+Hier staat `mongodb` en niet `localhost`, omdat `mongodb` de servicenaam van de databasecontainer is binnen Docker Compose.
 
 ---
 
 # Persistente opslag
 
-Voor MongoDB wordt een Docker named volume gebruikt.
+Ik wilde voorkomen dat mijn database zou verdwijnen wanneer de container opnieuw werd aangemaakt.
+
+Daarom heb ik een Docker-volume toegevoegd:
 
 ```yaml
 volumes:
   - mongodb_data:/data/db
 ```
 
-MongoDB bewaart zijn databasebestanden standaard in:
+MongoDB bewaart zijn databasebestanden in:
 
 ```text
 /data/db
 ```
 
-Door deze map te koppelen aan het named volume `mongodb_data` blijven de gegevens bestaan wanneer de MongoDB-container verwijderd en opnieuw aangemaakt wordt.
+Door deze map aan het volume `mongodb_data` te koppelen blijft de database bestaan buiten de container.
 
-Het volume wordt onderaan het Compose-bestand gedefinieerd:
+Onderaan het Compose-bestand wordt het volume aangemaakt:
 
 ```yaml
 volumes:
@@ -175,23 +184,9 @@ volumes:
 
 ---
 
-# Installatie en opstarten
+# Containers starten
 
-## Stap 1 - Docker Compose-bestand aanmaken
-
-Het bestand `docker-compose.yml` werd aangemaakt in de map:
-
-```text
-MongoDB
-```
-
-<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/compose-yaml.png" width="900" alt="MongoDB Docker Compose bestand">
-
----
-
-## Stap 2 - Containers starten
-
-De containers worden gestart met:
+Ik start MongoDB en Mongo Express met:
 
 ```bash
 docker compose up -d
@@ -201,59 +196,52 @@ De optie `-d` zorgt ervoor dat de containers op de achtergrond blijven draaien.
 
 ---
 
-## Stap 3 - Containers controleren
+# Containers controleren
 
-De status van de Compose-services wordt gecontroleerd met:
+Daarna controleer ik met:
 
 ```bash
 docker compose ps
 ```
 
-Hierbij zijn zowel `mongodb` als `mongo-express` zichtbaar.
-
-MongoDB is beschikbaar op:
-
-```text
-27017
-```
-
-Mongo Express is beschikbaar op:
-
-```text
-8082
-```
+of beide containers actief zijn.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/docker-compose-ps.png" width="900" alt="MongoDB en Mongo Express containers actief">
+
+Hier is te zien dat:
+
+- MongoDB actief is op poort `27017`
+- Mongo Express actief is op poort `8082`
 
 ---
 
 # Mongo Express openen
 
-Mongo Express wordt geopend via:
+Daarna open ik:
 
 ```text
 http://localhost:8082
 ```
 
-Daar kunnen databases, collections en documenten beheerd worden.
+Via Mongo Express kan ik databases, collections en documenten bekijken en aanpassen.
 
 ---
 
-# Testdatabase aanmaken
+# Eigen database maken
 
-Om MongoDB praktisch te testen heb ik een eigen database aangemaakt:
+Om MongoDB te testen heb ik een eigen database gemaakt:
 
 ```text
 it_landscape
 ```
 
-Daarin werd een collection aangemaakt:
+Daarin heb ik een collection gemaakt:
 
 ```text
 students
 ```
 
-Vervolgens werd een document toegevoegd:
+Vervolgens heb ik dit document toegevoegd:
 
 ```json
 {
@@ -263,47 +251,45 @@ Vervolgens werd een document toegevoegd:
 }
 ```
 
-In MongoDB krijgt ieder document automatisch een unieke `_id` wanneer deze niet zelf wordt opgegeven.
+MongoDB maakt automatisch een uniek `_id` aan wanneer ik dat zelf niet opgeef.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/student-document.png" width="900" alt="Student document in MongoDB">
 
 ---
 
-# Persistentie testen
+# Testen of de data bewaard blijft
 
-Om te controleren of de MongoDB-data persistent wordt opgeslagen, werden de containers eerst verwijderd:
+Om te controleren of het volume werkt heb ik eerst de containers verwijderd met:
 
 ```bash
 docker compose down
 ```
 
-Daarna werden ze opnieuw aangemaakt:
+Daarna heb ik ze opnieuw gestart:
 
 ```bash
 docker compose up -d
 ```
 
-Na het opnieuw starten werd Mongo Express opnieuw geopend.
-
-De database:
+Toen ik Mongo Express opnieuw opende waren:
 
 ```text
 it_landscape
 ```
 
-en de collection:
+en:
 
 ```text
 students
 ```
 
-waren nog steeds aanwezig.
+nog steeds aanwezig.
 
-Ook het eerder aangemaakte studentdocument bleef bestaan.
+Ook het document met mijn testgegevens stond er nog.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/mongodb-persistent.png" width="900" alt="MongoDB gegevens blijven bestaan na restart">
 
-Hiermee werd aangetoond dat het Docker-volume:
+Hiermee heb ik gecontroleerd dat het volume:
 
 ```text
 mongodb_data
@@ -313,13 +299,13 @@ correct werkt.
 
 ---
 
-# Backup maken met mongodump
+# Backup maken
 
-Naast persistente opslag werd ook een backup van de MongoDB-database gemaakt.
+Naast het Docker-volume heb ik ook een echte backup van de database gemaakt.
 
-Hiervoor werd `mongodump` gebruikt.
+Daarvoor heb ik `mongodump` gebruikt.
 
-Het gebruikte commando was:
+Het commando werd in de MongoDB-container uitgevoerd:
 
 ```bash
 mongodump \
@@ -330,48 +316,50 @@ mongodump \
   --out /tmp/backup
 ```
 
-Omdat MongoDB in Docker draait, werd dit commando uitgevoerd in de MongoDB-container.
+Hiermee werd een backup gemaakt van de database:
 
-De backup werd daarna vanuit de container naar de computer gekopieerd.
+```text
+it_landscape
+```
 
-De backup bevat onder andere:
+De backup bevatte onder andere:
 
 ```text
 students.bson
 students.metadata.json
 ```
 
-Het `.bson`-bestand bevat de daadwerkelijke gegevens van de collection.
+Het `.bson`-bestand bevat de gegevens van de collection.
 
-Het `.metadata.json`-bestand bevat metadata over de collection.
+Het metadata-bestand bevat informatie over de collection.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/mongodump-backup.png" width="900" alt="MongoDB backup met mongodump">
 
 ---
 
-# Backup herstellen met mongorestore
+# Backup terugzetten
 
-Om te controleren of de backup bruikbaar was, heb ik deze teruggezet naar een aparte database.
+Ik wilde ook controleren of de backup werkelijk bruikbaar was.
 
-De herstelde database kreeg de naam:
+Daarom heb ik hem teruggezet naar een aparte database:
 
 ```text
 it_landscape_restore
 ```
 
-Hierdoor bleef de originele database `it_landscape` onaangetast.
+Zo bleef mijn originele database gewoon bestaan.
 
-Voor de restore werd `mongorestore` gebruikt.
+Voor de restore gebruikte ik `mongorestore`.
 
-Na de restore meldde MongoDB:
+Na het uitvoeren van de restore kreeg ik:
 
 ```text
 1 document(s) restored successfully
 ```
 
-Daarna werd het resultaat met `mongosh` gecontroleerd.
+Daarna heb ik met `mongosh` gecontroleerd of het document terug aanwezig was.
 
-Het herstelde document bevatte opnieuw:
+Ik kreeg opnieuw:
 
 ```text
 name: Daniel
@@ -381,37 +369,85 @@ school: UCLL Leuven
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/mongorestore-result.png" width="900" alt="MongoDB restore succesvol uitgevoerd">
 
-Hiermee werd aangetoond dat zowel de backup als de restore correct werken.
+Hiermee wist ik dat zowel de backup als de restore werkte.
 
 ---
 
-# MongoDB beheren
+# Belangrijkste MongoDB-concepten
 
-## Compose-services starten
+## Database
+
+Een database bevat collections.
+
+In mijn opdracht gebruik ik:
+
+```text
+it_landscape
+```
+
+---
+
+## Collection
+
+Een collection bevat documenten.
+
+Mijn collection heet:
+
+```text
+students
+```
+
+Een collection lijkt een beetje op een tabel bij een relationele database.
+
+Het verschil is dat documenten in MongoDB flexibeler kunnen zijn en niet altijd exact dezelfde velden hoeven te bevatten.
+
+---
+
+## Document
+
+Een document bevat de eigenlijke gegevens.
+
+Bijvoorbeeld:
+
+```json
+{
+  "name": "Daniel",
+  "course": "Programmeren",
+  "school": "UCLL Leuven"
+}
+```
+
+---
+
+## _id
+
+MongoDB geeft standaard elk document een uniek `_id`.
+
+Dit wordt gebruikt om het document te identificeren.
+
+---
+
+# Handige commando's
+
+## MongoDB en Mongo Express starten
 
 ```bash
 docker compose up -d
 ```
 
-## Status bekijken
+## Status controleren
 
 ```bash
 docker compose ps
 ```
 
-## Compose-services stoppen
+## Alles stoppen
 
 ```bash
 docker compose down
 ```
 
 ## Logs van MongoDB bekijken
-
-```bash
-docker logs mongodb
-```
-
-Of via Docker Compose:
 
 ```bash
 docker compose logs mongodb
@@ -423,13 +459,13 @@ docker compose logs mongodb
 docker compose logs mongo-express
 ```
 
-## Alleen MongoDB-container stoppen
+## Alleen MongoDB stoppen
 
 ```bash
 docker stop mongodb
 ```
 
-## Alleen MongoDB-container starten
+## Alleen MongoDB opnieuw starten
 
 ```bash
 docker start mongodb
@@ -437,134 +473,103 @@ docker start mongodb
 
 ---
 
-# Verschil tussen container verwijderen en volume verwijderen
+# Container verwijderen tegenover volume verwijderen
 
-Het commando:
+Met:
 
 ```bash
 docker compose down
 ```
 
-verwijdert de containers en het netwerk, maar laat de named volumes bestaan.
+worden de containers en het Docker-netwerk verwijderd.
 
-Daardoor blijft de MongoDB-data behouden.
+Het volume blijft wel bestaan.
 
-Wanneer het volgende commando gebruikt wordt:
+Daardoor blijft mijn MongoDB-data bewaard.
+
+Als ik ook de volumes zou verwijderen met:
 
 ```bash
 docker compose down -v
 ```
 
-worden ook de volumes verwijderd.
+dan wordt ook:
 
-Hierdoor zouden de gegevens uit `mongodb_data` verloren gaan.
+```text
+mongodb_data
+```
 
-Daarom wordt `-v` niet gebruikt wanneer de opgeslagen databasegegevens behouden moeten blijven.
+verwijderd.
+
+Dan zou de opgeslagen database verloren kunnen gaan.
+
+Daarom gebruik ik `-v` niet als ik mijn gegevens wil bewaren.
 
 ---
 
-# Hulp bij problemen
+# Problemen oplossen
 
-Wanneer Mongo Express niet onmiddellijk bereikbaar is na:
+Wanneer Mongo Express niet direct werkt na:
 
 ```bash
 docker compose up -d
 ```
 
-kan MongoDB nog bezig zijn met opstarten.
+kan het zijn dat MongoDB zelf nog aan het opstarten is.
 
-Eerst controleer ik de status:
+Dan controleer ik eerst:
 
 ```bash
 docker compose ps
 ```
 
-Daarna kunnen de logs bekeken worden.
+Daarna kan ik de logs bekijken.
 
-MongoDB:
+Voor MongoDB:
 
 ```bash
 docker compose logs mongodb
 ```
 
-Mongo Express:
+Voor Mongo Express:
 
 ```bash
 docker compose logs mongo-express
 ```
 
-Mongo Express gebruikt als MongoDB-host:
+Als Mongo Express geen verbinding kan maken met MongoDB controleer ik ook of deze instelling correct staat:
 
 ```text
-mongodb
+ME_CONFIG_MONGODB_SERVER=mongodb
 ```
 
-en niet `localhost`.
-
-Dit komt doordat `mongodb` de servicenaam van de MongoDB-container is binnen Docker Compose.
-
----
-
-# Belangrijkste MongoDB-concepten
-
-## Database
-
-Een database bevat één of meerdere collections.
-
-Voor deze opdracht werd bijvoorbeeld gebruikt:
-
-```text
-it_landscape
-```
-
-## Collection
-
-Een collection is vergelijkbaar met een tabel in een relationele database, maar documenten binnen dezelfde collection hoeven niet noodzakelijk exact dezelfde structuur te hebben.
-
-Voor deze opdracht werd gebruikt:
-
-```text
-students
-```
-
-## Document
-
-Een document bevat de daadwerkelijke gegevens.
-
-Voorbeeld:
-
-```json
-{
-  "name": "Daniel",
-  "course": "Programmeren",
-  "school": "UCLL Leuven"
-}
-```
-
-## _id
-
-MongoDB geeft ieder document standaard een uniek `_id`-veld.
-
-Dit veld identificeert het document binnen de collection.
+De host moet `mongodb` zijn omdat dat de servicenaam van de MongoDB-container is.
 
 ---
 
 # Besluit
 
-MongoDB werd succesvol opgezet met Docker Compose.
+Voor dit onderdeel heb ik MongoDB en Mongo Express met Docker Compose opgezet.
 
-Tijdens deze opdracht heb ik:
+Daarna heb ik:
 
-- MongoDB uitgevoerd in een Docker-container;
-- Mongo Express als beheerinterface gebruikt;
-- administratorgegevens ingesteld;
-- een persistent Docker-volume toegevoegd;
-- een eigen database `it_landscape` aangemaakt;
-- een collection `students` aangemaakt;
-- een document toegevoegd;
-- gecontroleerd dat de gegevens na een containerrestart behouden blijven;
-- een backup gemaakt met `mongodump`;
-- de backup teruggezet met `mongorestore`;
-- en de herstelde gegevens gecontroleerd met `mongosh`.
+- MongoDB in een container uitgevoerd
+- Mongo Express gebruikt om de database te beheren
+- een volume toegevoegd voor persistente opslag
+- de database `it_landscape` gemaakt
+- de collection `students` gemaakt
+- een document toegevoegd
+- gecontroleerd of de data na een restart nog aanwezig was
+- een backup gemaakt met `mongodump`
+- de backup hersteld met `mongorestore`
+- en het resultaat gecontroleerd met `mongosh`
 
-Door gebruik te maken van het volume `mongodb_data` blijven de databasegegevens persistent opgeslagen, terwijl `mongodump` en `mongorestore` gebruikt kunnen worden om afzonderlijke backups te maken en te herstellen.
+Mijn databasegegevens worden bewaard via:
+
+```text
+mongodb_data
+```
+
+Door het volume blijft de data bestaan wanneer de container opnieuw wordt aangemaakt.
+
+Met `mongodump` en `mongorestore` heb ik daarnaast getest hoe ik een aparte backup kan maken en terugzetten.
