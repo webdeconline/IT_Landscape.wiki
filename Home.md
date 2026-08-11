@@ -1,35 +1,43 @@
 # IT Landscape Project
 
-Welkom op de documentatie van mijn IT Landscape project.
+Welkom op de documentatie van mijn IT Landscape-project.
 
-In dit project heb ik gewerkt met verschillende Docker technologieën:
+Voor dit project heb ik verschillende technologieën gebruikt rond Docker, databases, CMS en CI/CD.  
+Via onderstaande onderdelen kan je naar de documentatie van elk deel gaan.
 
 ## Onderdelen van het project
 
-### Docker Basics
+### [Docker Basics](Docker-Basics)
 
-In dit onderdeel heb ik Docker Desktop geïnstalleerd en de basiscommando's geleerd.
+In dit onderdeel heb ik Docker Desktop geïnstalleerd en gewerkt met Docker images, containers, een eigen Dockerfile en Docker Compose.
 
-### CMS (Drupal)
+### [CMS (Drupal)](CMS-(Drupal))
 
-Ik heb Drupal opgezet met Docker Compose en gekoppeld aan een MariaDB database.
+Hier heb ik Drupal en MariaDB opgezet met Docker Compose.  
+Ik heb ook een eigen CV-contenttype gemaakt en volumes gebruikt om de gegevens persistent te bewaren.
 
-### MongoDB
+### [MongoDB](MongoDB)
 
-Ik heb MongoDB opgezet met Docker Compose en beheerd via Mongo Express.
+In dit onderdeel heb ik MongoDB en Mongo Express opgezet met Docker Compose.  
+Ik heb een eigen database en collection gemaakt, persistentie getest en een backup en restore uitgevoerd.
 
-### CI/CD
+### [CI/CD](CI-CD)
 
-Ik heb een Docker image gebouwd en automatisch gepubliceerd via GitHub Actions.
+Hier heb ik GitHub Actions gebruikt om automatisch een Docker-image te bouwen en te publiceren naar GitHub Container Registry.
+
+Daarna heb ik het gepubliceerde image opnieuw gedownload en als container uitgevoerd.
+
+---
 
 ## Gebruikte technologieën
 
-* Docker Desktop
-* Docker Compose
-* Nginx
-* Drupal
-* MariaDB
-* MongoDB
-* Mongo Express
-* GitHub Actions
-* GitHub Container Registry
+- Docker Desktop
+- Docker Compose
+- Nginx
+- Drupal
+- MariaDB
+- MongoDB
+- Mongo Express
+- Git en GitHub
+- GitHub Actions
+- GitHub Container Registry
