@@ -374,6 +374,9 @@ Hiermee wist ik dat zowel de backup als de restore werkte.
 ---
 
 # Belangrijkste MongoDB-concepten
+## Schaalbaarheid
+
+MongoDB kan opgeschaald worden wanneer een applicatie groeit. Dat kan bijvoorbeeld door data over meerdere servers te verdelen. Daardoor kan MongoDB grotere hoeveelheden data en meer gebruikers verwerken.
 
 ## Database
 
