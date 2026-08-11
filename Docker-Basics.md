@@ -16,24 +16,24 @@ Docker is een platform waarmee applicaties in containers kunnen worden uitgevoer
 - Minder configuratieproblemen
 - Goede ondersteuning voor DevOps en CI/CD
 
-Docker werd uitgebracht in 2013. Tegenwoordig wordt Docker wereldwijd gebruikt voor softwareontwikkeling, testing en deployment.
-
 ### Historiek en huidige toepassingen
 
-> TODO: Leg hier in je eigen woorden kort uit:
-> - waarom containers populair werden;
-> - het verschil met een volledige virtuele machine;
-> - waarvoor Docker vandaag gebruikt wordt, bijvoorbeeld development, testing, CI/CD, microservices en deployment.
+Docker bestaat sinds 2013. Containers zijn populair omdat ze lichter zijn dan volledige virtuele machines en omdat een applicatie in dezelfde omgeving kan draaien op verschillende computers.
+
+
+
 
 ---
 
 ## Docker images en containers
 
-> TODO: Leg hier in je eigen woorden het verschil uit tussen:
-> - een Docker image;
-> - een Docker container.
->
-> Gebruik eventueel je eigen `docker-basics-demo` image en container als voorbeeld.
+## Docker images en containers
+
+Een Docker image is een soort blauwdruk waarmee een container kan worden gemaakt. In een image staan bijvoorbeeld de applicatie ,  de benodigde bestanden en de configuratie die nodig zijn om de applicatie te kunnen uitvoeren.
+
+Een container is een actieve instantie van een image. Het image zelf verandert  niet wanneer een container wordt gestart. Van hetzelfde image kunnen meerdere containers worden gemaakt.
+
+In mijn demo is `docker-basics-demo` het Docker image. Wanneer ik dit image start, wordt er een container gemaakt waarin de Nginx-webserver en mijn HTML-pagina draaien.
 
 ---
 
