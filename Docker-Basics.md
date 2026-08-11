@@ -1,83 +1,45 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/bc5e17c3-a3e2-488d-916b-84d5f07154c3" width="600">
+  <img src="https://github.com/user-attachments/assets/bc5e17c3-a3e2-488d-916b-84d5f07154c3" width="600" alt="Docker">
 </p>
 
-## Wat is Docker
+# Docker Basics
 
-Docker is een platform waar applicaties in containers kunnen worden uitgevoerd. Een container bevat alles om een applicatie te laten draaien, zoals de code, libraries en config bestanden.
+## Wat is Docker?
+
+Docker is een platform waarmee applicaties in containers kunnen worden uitgevoerd. Een container bevat alles wat nodig is om een applicatie te laten draaien, zoals de code, libraries en configuratiebestanden.
 
 ## Waarom Docker gebruiken?
 
 - Eenvoudige installatie van software
-- Werkt hetzelfde op elke computer
+- Werkt op verschillende computers op dezelfde manier
 - Snelle deployment
 - Minder configuratieproblemen
 - Goede ondersteuning voor DevOps en CI/CD
 
-Docker werd uitgebracht in 2013. Tegenwoordig word Docker wereldwijd gebruikt voor softwareontwikkeling, testing en deployment.
+Docker werd uitgebracht in 2013. Tegenwoordig wordt Docker wereldwijd gebruikt voor softwareontwikkeling, testing en deployment.
+
+### Historiek en huidige toepassingen
+
+> TODO: Leg hier in je eigen woorden kort uit:
+> - waarom containers populair werden;
+> - het verschil met een volledige virtuele machine;
+> - waarvoor Docker vandaag gebruikt wordt, bijvoorbeeld development, testing, CI/CD, microservices en deployment.
 
 ---
 
-## Basis commando's
+## Docker images en containers
 
-### Docker versie controleren
+> TODO: Leg hier in je eigen woorden het verschil uit tussen:
+> - een Docker image;
+> - een Docker container.
+>
+> Gebruik eventueel je eigen `docker-basics-demo` image en container als voorbeeld.
+
+---
+
+## Basiscommando's
+
+### Docker-versie controleren
 
 ```bash
 docker --version
-```
-
-### Actieve containers bekijken
-
-```bash
-docker ps
-```
-
-### Alle containers bekijken
-
-```bash
-docker ps -a
-```
-
-### Docker images bekijken
-
-```bash
-docker images
-```
-
-### Container stoppen
-
-```bash
-docker stop <containernaam>
-```
-
-### Container verwijderen
-
-```bash
-docker rm <containernaam>
-```
-
----
-
-## Installatie van Docker Desktop
-
-Voor dit project werd Docker Desktop geïnstalleerd op Windows 11.
-
-Installatiestappen, hieronder bevind zich de screenshots van de installatie.
-
-### Keuze Docker versie
-
-<img width="770" height="575" alt="1" src="https://github.com/user-attachments/assets/51994e8d-d885-4665-bb44-1bfbd1948594" />
-
----
-
-### Docker Configuratie
-
-<img width="508" height="367" alt="2" src="https://github.com/user-attachments/assets/7e48ccd4-238d-4e47-907c-3e0b5f59715a" />
-
----
-
-### Finish installatie
-
-<img width="1020" height="550" alt="3" src="https://github.com/user-attachments/assets/e2918b51-d600-4c16-bf8c-114ccd205935" />
-
----
