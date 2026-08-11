@@ -301,7 +301,7 @@ waren nog steeds aanwezig.
 
 Ook het eerder aangemaakte studentdocument bleef bestaan.
 
-<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/mongodb-persistend.png" width="900" alt="MongoDB gegevens blijven bestaan na restart">
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/MongoDB/Screenshots/mongodb-persistent.png" width="900" alt="MongoDB gegevens blijven bestaan na restart">
 
 Hiermee werd aangetoond dat het Docker-volume:
 
