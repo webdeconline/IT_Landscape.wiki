@@ -116,7 +116,6 @@ MYSQL_PASSWORD: drupalpassword
 
 Hierdoor wordt een database `drupal` aangemaakt met een gebruiker `drupal`.
 
-Voor deze lokale schoolopdracht worden eenvoudige testwachtwoorden gebruikt. In een productieomgeving zouden wachtwoorden beter via secrets of environmentbestanden worden beheerd en niet rechtstreeks in de repository worden opgeslagen.
 
 ---
 
