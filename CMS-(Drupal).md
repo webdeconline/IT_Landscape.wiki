@@ -17,17 +17,17 @@ Enkele kenmerken van Drupal:
 - Ondersteunt modules en thema's
 - Geschikt voor zowel kleine als grotere websites
 - Uitgebreid gebruikers- en rollenbeheer
-- Ondersteunt verschillende soorten content en velden
+- Ondersteunt verschillende contenttypes en velden
 
 Drupal wordt onder andere gebruikt voor websites van bedrijven, overheden en onderwijsinstellingen.
 
 ---
 
-## Drupal en MariaDB met Docker Compose
+# Drupal en MariaDB met Docker Compose
 
 Voor deze opdracht worden Drupal en MariaDB uitgevoerd met Docker Compose.
 
-Drupal verzorgt het CMS en de webinterface. MariaDB wordt gebruikt om gegevens van Drupal op te slaan, zoals gebruikers, configuratie en content.
+Drupal verzorgt het CMS en de webinterface. MariaDB wordt gebruikt om onder andere gebruikers, configuratie en content van Drupal op te slaan.
 
 Mijn huidige `docker-compose.yml` ziet er als volgt uit:
 
@@ -57,63 +57,102 @@ volumes:
   drupal_db:
 ```
 
-### Uitleg van de configuratie
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/compose-yaml.png" width="900" alt="Docker Compose configuratie voor Drupal">
+
+## Uitleg van de configuratie
+
+### Drupal-service
+
+```yaml
+drupal:
+  image: drupal:latest
+```
 
 De service `drupal` gebruikt het officiële Drupal-image.
 
-```yaml
-image: drupal:latest
-```
-
-De volgende poortmapping:
+### Poortmapping
 
 ```yaml
 ports:
   - "8081:80"
 ```
 
-zorgt ervoor dat Drupal via poort `8081` van mijn computer bereikbaar is, terwijl de webserver in de container op poort `80` draait.
+Hiermee wordt poort `8081` van mijn computer gekoppeld aan poort `80` van de Drupal-container.
 
-Met:
+Daardoor is Drupal bereikbaar via:
+
+```text
+http://localhost:8081
+```
+
+### Afhankelijkheid van de database
 
 ```yaml
 depends_on:
   - db
 ```
 
-wordt aangegeven dat Drupal afhankelijk is van de databaseservice `db`.
+Hiermee wordt aangegeven dat de Drupal-service afhankelijk is van de databaseservice `db`.
 
-De databaseservice gebruikt MariaDB:
+`depends_on` bepaalt de opstartvolgorde van de containers. Het garandeert niet dat MariaDB intern al volledig klaar is om verbindingen te ontvangen.
+
+### MariaDB-service
 
 ```yaml
-image: mariadb:latest
+db:
+  image: mariadb:latest
 ```
 
-De environment-variabelen maken de database `drupal` en de bijhorende databasegebruiker aan.
+De service `db` gebruikt het officiële MariaDB-image.
+
+Met de environment-variabelen wordt de databaseconfiguratie ingesteld:
+
+```yaml
+MYSQL_ROOT_PASSWORD: rootpassword
+MYSQL_DATABASE: drupal
+MYSQL_USER: drupal
+MYSQL_PASSWORD: drupalpassword
+```
+
+Hierdoor wordt een database `drupal` aangemaakt met een gebruiker `drupal`.
+
+Voor deze lokale schoolopdracht worden eenvoudige testwachtwoorden gebruikt. In een productieomgeving zouden wachtwoorden beter via secrets of environmentbestanden worden beheerd en niet rechtstreeks in de repository worden opgeslagen.
 
 ---
 
-## Persistente opslag
+# Persistente opslag
 
-Voor Drupal en MariaDB worden Docker volumes gebruikt.
+Voor zowel Drupal als MariaDB worden Docker named volumes gebruikt.
+
+## Drupal-volume
 
 ```yaml
 volumes:
   - drupal_sites:/var/www/html/sites
 ```
 
-Het volume `drupal_sites` bewaart gegevens uit de Drupal `sites`-map, zoals configuratie en bestanden.
+Het volume `drupal_sites` bewaart de Drupal `sites`-map.
+
+Deze map bevat onder andere site-specifieke configuratiebestanden en bestanden die bij de Drupal-installatie horen.
+
+## Databasevolume
 
 ```yaml
 volumes:
   - drupal_db:/var/lib/mysql
 ```
 
-Het volume `drupal_db` bewaart de bestanden van de MariaDB-database.
+Het volume `drupal_db` bewaart de gegevens van MariaDB.
 
-Hierdoor blijven de Drupal-site en de opgeslagen content bestaan wanneer de containers worden gestopt en opnieuw worden aangemaakt.
+Hierdoor blijft de opgeslagen Drupal-content bestaan wanneer de containers worden verwijderd en opnieuw aangemaakt.
 
-> Voeg hier de nieuwe screenshot van je aangepaste `docker-compose.yml` toe.
+De volumes worden onderaan het Compose-bestand gedefinieerd:
+
+```yaml
+volumes:
+  drupal_sites:
+  drupal_db:
+```
 
 ---
 
@@ -123,7 +162,7 @@ Hierdoor blijven de Drupal-site en de opgeslagen content bestaan wanneer de cont
 
 Het Compose-bestand werd aangemaakt in de map `CMS`.
 
-<img width="1280" alt="Docker Compose-bestand" src="https://github.com/user-attachments/assets/b1b4ec8f-313a-4a31-92c2-e5dc665393a5">
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/compose-yaml.png" width="900" alt="Docker Compose bestand">
 
 ---
 
@@ -135,15 +174,17 @@ De containers worden gestart met:
 docker compose up -d
 ```
 
+`docker compose up` maakt en start de services die in het Compose-bestand staan.
+
 De optie `-d` zorgt ervoor dat de containers op de achtergrond blijven draaien.
 
-<img width="1482" alt="Docker Compose up" src="https://github.com/user-attachments/assets/973e6ff7-34cd-4b9b-92ea-e91f26996149">
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/compose-up.png" width="900" alt="Docker Compose up">
 
 ---
 
 ## Stap 3 - Containers controleren
 
-De actieve services kunnen gecontroleerd worden met:
+De actieve Compose-services kunnen gecontroleerd worden met:
 
 ```bash
 docker compose ps
@@ -151,19 +192,25 @@ docker compose ps
 
 Hierbij zijn zowel Drupal als MariaDB zichtbaar.
 
-> Gebruik hier bij voorkeur je nieuwe screenshot van `docker compose ps`, omdat daarop duidelijk zowel `cms-db-1` als `cms-drupal-1` en de poortmapping `8081:80` zichtbaar zijn.
+Drupal gebruikt de poortmapping:
+
+```text
+8081 -> 80
+```
+
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/compose-ps.png" width="900" alt="Drupal en MariaDB containers actief">
 
 ---
 
 ## Stap 4 - Drupal openen
 
-Drupal is bereikbaar via:
+Drupal wordt geopend via:
 
 ```text
 http://localhost:8081
 ```
 
-Bij een eerste installatie wordt automatisch de Drupal-installatiewizard geopend.
+Bij een nieuwe installatie wordt automatisch de Drupal-installatiewizard geopend.
 
 ---
 
@@ -171,7 +218,7 @@ Bij een eerste installatie wordt automatisch de Drupal-installatiewizard geopend
 
 Voor deze installatie werd Nederlands gekozen.
 
-<img width="1361" alt="Drupal taal kiezen" src="https://github.com/user-attachments/assets/6d3ff676-5157-4847-9c50-2fcad543c133">
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/drupal-language.png" width="900" alt="Drupal taal kiezen">
 
 ---
 
@@ -179,7 +226,7 @@ Voor deze installatie werd Nederlands gekozen.
 
 Als installatieprofiel werd **Standaard** gekozen.
 
-> Voeg hier je nieuwe screenshot `drupal-profiel.png` toe.
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/drupal-profiel.png" width="900" alt="Drupal installatieprofiel kiezen">
 
 ---
 
@@ -187,7 +234,7 @@ Als installatieprofiel werd **Standaard** gekozen.
 
 Drupal gebruikt de MariaDB-container als database.
 
-De volgende gegevens werden gebruikt:
+De volgende instellingen werden gebruikt:
 
 ```text
 Databasetype: MySQL / MariaDB
@@ -198,88 +245,119 @@ Host: db
 Poort: 3306
 ```
 
-De host is `db` omdat dit de naam van de databaseservice in Docker Compose is. Containers binnen dezelfde Compose-configuratie kunnen elkaar via hun servicenaam bereiken.
+De host is `db` en niet `localhost`.
 
-> Voeg hier je nieuwe screenshot `drupal-database.png` toe.
+Dit komt doordat `db` de servicenaam van MariaDB in Docker Compose is. Containers binnen hetzelfde Compose-netwerk kunnen elkaar via hun servicenaam bereiken.
+
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/drupal-database.png" width="900" alt="Drupal databaseconfiguratie">
 
 ---
 
 ## Stap 8 - Website configureren
 
-Tijdens de configuratie werden onder andere de volgende gegevens ingesteld:
+Tijdens de installatie werden onder andere de volgende gegevens ingesteld:
 
 - Naam van de website
-- E-mailadres
+- E-mailadres van de website
 - Administratoraccount
+- Administratorwachtwoord
 - Tijdzone
 
-Voor deze opdracht kreeg de site de naam:
+Voor deze opdracht kreeg de website de naam:
 
 ```text
 IT Landscape CMS
 ```
 
-> Voeg hier je screenshot `drupal-site-config.png` toe.
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/drupal-website-instellen1.png" width="900" alt="Drupal website configureren">
+
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/drupal-website-instellen2.png" width="900" alt="Drupal administrator en tijdzone configureren">
 
 ---
 
 ## Stap 9 - Installatie voltooid
 
-Na de installatie werd de Drupal-website succesvol geopend op:
+Na het voltooien van de installatie kon de Drupal-website succesvol worden geopend via:
 
 ```text
 http://localhost:8081
 ```
 
-> Voeg hier je nieuwe screenshot `drupal-installed.png` toe.
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/drupal-finish.png" width="900" alt="Drupal installatie voltooid">
 
 ---
 
-# CV-pagina maken
+# Persoonlijke CV-pagina
 
-Voor deze opdracht werd binnen Drupal een persoonlijke CV-pagina aangemaakt.
+Voor deze opdracht heb ik binnen Drupal een persoonlijke CV-pagina gemaakt.
 
-Omdat mijn Drupal-versie geen standaard Basic Page-contenttype bevatte, heb ik zelf een contenttype **CV** aangemaakt.
+Omdat de gebruikte Drupal-versie geen standaard Basic Page-contenttype bevatte, heb ik zelf een contenttype **CV** aangemaakt.
 
-## Stap 1 - Contenttype CV maken
+---
 
-Het nieuwe contenttype kreeg de naam:
+## Stap 1 - Contenttype CV aanmaken
+
+Onder:
+
+```text
+Structuur → Inhoudstypen
+```
+
+werd een nieuw contenttype aangemaakt.
+
+Naam:
 
 ```text
 CV
 ```
 
-en de beschrijving:
+Beschrijving:
 
 ```text
 Inhoudstype voor mijn persoonlijke CV-pagina.
 ```
 
-> Voeg hier je screenshot van het aangemaakte CV-contenttype toe.
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/drupal-inhoudstype.png" width="900" alt="Drupal CV contenttype">
 
 ---
 
 ## Stap 2 - Inhoudsveld toevoegen
 
-Aan het contenttype werd een veld `Inhoud` toegevoegd.
+Het contenttype bevat standaard een titelveld.
 
-Voor dit veld werd gebruikgemaakt van een lang geformatteerd tekstveld zodat koppen, lijsten en andere HTML-opmaak gebruikt konden worden.
+Daarna heb ik een extra veld toegevoegd:
 
-> Voeg hier je screenshot van **Velden beheren** toe waarop `Titel` en `Inhoud` zichtbaar zijn.
+```text
+Inhoud
+```
+
+Als veldtype werd een lang geformatteerd tekstveld gebruikt.
+
+Hierdoor kunnen in mijn CV onder andere:
+
+- koppen
+- paragrafen
+- opsommingen
+- links
+- HTML-opmaak
+
+worden gebruikt.
+
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/velden-beheren.png" width="900" alt="Velden van CV contenttype beheren">
 
 ---
 
 ## Stap 3 - CV-content aanmaken
 
-Daarna werd via:
+Via:
 
 ```text
 Inhoud → Inhoud toevoegen → CV
 ```
 
-een nieuwe CV-pagina aangemaakt.
+werd mijn persoonlijke CV aangemaakt.
 
-De pagina bevat onder andere:
+De pagina bevat de volgende onderdelen:
 
 - Over mij
 - Opleiding
@@ -287,7 +365,7 @@ De pagina bevat onder andere:
 - Projecten
 - Interesses
 
-De CV bevat bijvoorbeeld programmeervaardigheden zoals:
+Onder de technische vaardigheden staan onder andere:
 
 - Python
 - C#
@@ -298,43 +376,65 @@ De CV bevat bijvoorbeeld programmeervaardigheden zoals:
 - Git en GitHub
 - Docker
 
-> Voeg hier je screenshot van het ingevulde CV-formulier toe.
+Bij projecten worden onder andere vermeld:
+
+- IT Landscape-projecten
+- Softwareprojecten voor school
+- Stallaris
+- Racecore
+- Webdeconline
 
 ---
 
-## Eindresultaat CV
+# Eindresultaat van de CV-pagina
 
-Na het opslaan werd de CV als gepubliceerde Drupal-content weergegeven.
+Na het opslaan werd de CV gepubliceerd als Drupal-content.
 
-> Voeg hier `cv-resultaat.png` toe.
+De koppen werden met HTML-opmaak duidelijk van elkaar onderscheiden en de verschillende onderdelen worden als lijsten weergegeven.
 
-De gepubliceerde content is ook zichtbaar in het Drupal-beheer onder **Inhoud**.
-
-> Voeg hier `cv-content-list.png` toe.
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/cv-resultaat.png" width="800" alt="Eindresultaat persoonlijke CV in Drupal">
 
 ---
 
 # Persistentie testen
 
-Om te controleren of de gegevens werkelijk persistent worden opgeslagen, heb ik de containers volledig gestopt en opnieuw aangemaakt.
+Een belangrijk onderdeel van de configuratie is dat de gegevens niet verdwijnen wanneer de containers opnieuw worden aangemaakt.
 
-Eerst:
+Hiervoor heb ik eerst de containers gestopt en verwijderd met:
 
 ```bash
 docker compose down
 ```
 
-Daarna:
+Daarna werden ze opnieuw gestart:
 
 ```bash
 docker compose up -d
 ```
 
-Na het opnieuw starten van de containers was de CV-content nog steeds aanwezig in Drupal.
+Vervolgens werd Drupal opnieuw geopend.
 
-Dit toont aan dat de databasegegevens behouden blijven in het Docker-volume `drupal_db`.
+De eerder aangemaakte content:
 
-> Voeg hier `cv-persistent.png` toe.
+```text
+CV - Daniel Stanciu
+```
+
+was nog steeds aanwezig en stond nog steeds als **Gepubliceerd** in Drupal.
+
+<img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/cv-persistent.png" width="900" alt="Drupal CV blijft bestaan na container restart">
+
+Dit toont aan dat de gegevens van MariaDB correct persistent worden opgeslagen in het volume:
+
+```text
+drupal_db
+```
+
+Ook de Drupal `sites`-map gebruikt een afzonderlijk persistent volume:
+
+```text
+drupal_sites
+```
 
 ---
 
@@ -346,11 +446,15 @@ Dit toont aan dat de databasegegevens behouden blijven in het Docker-volume `dru
 docker compose up -d
 ```
 
+Start de Drupal- en MariaDB-services.
+
 ## Status controleren
 
 ```bash
 docker compose ps
 ```
+
+Toont de status van de services binnen deze Compose-configuratie.
 
 ## Logs bekijken
 
@@ -358,58 +462,99 @@ docker compose ps
 docker compose logs
 ```
 
-## Containers stoppen en verwijderen
+Toont de logs van alle services.
 
-```bash
-docker compose down
-```
-
-Bij normaal gebruik van `docker compose down` blijven de named volumes bestaan.
-
-Het commando:
-
-```bash
-docker compose down -v
-```
-
-zou ook de volumes verwijderen en daardoor de persistente gegevens wissen. Dit commando wordt daarom niet gebruikt wanneer de opgeslagen Drupal-data behouden moet blijven.
-
----
-
-# Hulp bij problemen
-
-Bij problemen kan eerst gecontroleerd worden of beide containers actief zijn:
-
-```bash
-docker compose ps
-```
-
-Daarna kunnen de logs bekeken worden:
-
-```bash
-docker compose logs
-```
-
-Specifiek voor Drupal:
+### Alleen Drupal-logs
 
 ```bash
 docker compose logs drupal
 ```
 
-Specifiek voor MariaDB:
+### Alleen MariaDB-logs
 
 ```bash
 docker compose logs db
 ```
 
-Bij databaseproblemen is het belangrijk dat Drupal als databasehost `db` gebruikt en niet `localhost`, omdat `db` de servicenaam van MariaDB binnen Docker Compose is.
+## Containers stoppen
+
+```bash
+docker compose down
+```
+
+Hiermee worden de containers en het Compose-netwerk gestopt en verwijderd.
+
+De named volumes blijven hierbij bestaan.
+
+Daarom blijven ook de opgeslagen gegevens beschikbaar wanneer de containers later opnieuw worden aangemaakt.
+
+---
+
+## Volumes verwijderen
+
+Het volgende commando verwijdert naast de containers ook de volumes:
+
+```bash
+docker compose down -v
+```
+
+Dit zou ook de persistente Drupal- en databasegegevens verwijderen.
+
+Daarom wordt `-v` niet gebruikt wanneer de opgeslagen gegevens behouden moeten blijven.
+
+---
+
+# Hulp bij problemen
+
+Wanneer Drupal niet correct start, controleer ik eerst de status van de containers:
+
+```bash
+docker compose ps
+```
+
+Daarna kunnen de logs gecontroleerd worden:
+
+```bash
+docker compose logs
+```
+
+Voor Drupal:
+
+```bash
+docker compose logs drupal
+```
+
+Voor MariaDB:
+
+```bash
+docker compose logs db
+```
+
+Wanneer Drupal geen verbinding met MariaDB kan maken, controleer ik onder andere:
+
+- of de MariaDB-container actief is;
+- of de database `drupal` bestaat;
+- of de gebruikersnaam en het wachtwoord overeenkomen;
+- of de host op `db` staat;
+- of beide containers onderdeel zijn van dezelfde Compose-configuratie.
+
+De databasehost moet binnen Drupal `db` zijn en niet `localhost`, omdat `db` de servicenaam van de MariaDB-container is.
 
 ---
 
 # Besluit
 
-Drupal werd succesvol opgezet met Docker Compose en gekoppeld aan een MariaDB-database.
+Drupal werd succesvol uitgevoerd met Docker Compose en gekoppeld aan een MariaDB-database.
 
-Daarnaast werd een eigen CV-contenttype aangemaakt en een persoonlijke CV-pagina gepubliceerd. Door Docker volumes te gebruiken blijven zowel de Drupal-configuratie als de databasegegevens bestaan wanneer de containers worden gestopt en opnieuw gestart.
+Tijdens deze opdracht heb ik:
 
-Hierdoor is de CMS-omgeving reproduceerbaar en blijven de opgeslagen gegevens persistent.
+- Drupal en MariaDB met Docker Compose gestart;
+- de Drupal-installatie uitgevoerd;
+- Drupal met MariaDB verbonden;
+- een eigen CV-contenttype gemaakt;
+- een geformatteerd inhoudsveld toegevoegd;
+- een persoonlijke CV-pagina gepubliceerd;
+- Docker named volumes toegevoegd;
+- en gecontroleerd dat de opgeslagen content na het opnieuw aanmaken van de containers behouden blijft.
+
+Door gebruik te maken van de volumes `drupal_sites` en `drupal_db` blijven de belangrijke site- en databasegegevens persistent opgeslagen.
