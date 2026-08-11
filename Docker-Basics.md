@@ -27,8 +27,6 @@ Docker bestaat sinds 2013. Containers zijn populair omdat ze lichter zijn dan vo
 
 ## Docker images en containers
 
-## Docker images en containers
-
 Een Docker image is een soort blauwdruk waarmee een container kan worden gemaakt. In een image staan bijvoorbeeld de applicatie ,  de benodigde bestanden en de configuratie die nodig zijn om de applicatie te kunnen uitvoeren.
 
 Een container is een actieve instantie van een image. Het image zelf verandert  niet wanneer een container wordt gestart. Van hetzelfde image kunnen meerdere containers worden gemaakt.
