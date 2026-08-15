@@ -14,18 +14,18 @@ In dit onderdeel heb ik Docker Desktop geïnstalleerd en gewerkt met Docker imag
 ### [CMS (Drupal)](CMS-(Drupal))
 
 Hier heb ik Drupal en MariaDB opgezet met Docker Compose.
-Ik heb ook een eigen CV-contenttype gemaakt, een custom theme toegevoegd en volumes gebruikt om de gegevens persistent te bewaren.
+Ik heb ook een eigen CV contenttype gemaakt, een custom theme toegevoegd en volumes gebruikt om de gegevens te bewaren.
 
 ### [MongoDB](MongoDB)
 
 In dit onderdeel heb ik MongoDB en Mongo Express opgezet met Docker Compose.
-Ik heb een eigen database en collection gemaakt, persistentie getest en een backup en restore uitgevoerd.
+Ik heb een eigen database en collection gemaakt, gegevens bewaren getest en een backup en restore uitgevoerd.
 
 ### [CI/CD](CI-CD)
 
 Hier heb ik GitHub Actions gebruikt om automatisch een Docker-image te bouwen en te publiceren naar GitHub Container Registry.
 
-Daarna heb ik het gepubliceerde image opnieuw gedownload en als container uitgevoerd.
+Daarna heb ik het image opnieuw gedownload en als container uitgevoerd.
 
 ---
 
