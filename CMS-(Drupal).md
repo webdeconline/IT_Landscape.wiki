@@ -19,7 +19,7 @@ Enkele eigenschappen van Drupal:
 - Werkt met verschillende contenttypes
 - Je kunt zelf velden toevoegen aan content
 
-Drupal kan gebruikt worden voor kleine websites, maar ook voor grotere websites van bijvoorbeeld bedrijven en organisaties.
+Drupal kan gebruikt worden voor kleine websites, maar ook voor grotere websites voor bedrijven en organisaties.
 
 ---
 ## Waarom heb ik Drupal gekozen?
@@ -45,9 +45,9 @@ Drupal wordt gebruikt door verschillende grote organisaties. Enkele voorbeelden 
 ---
 # Opstelling met Docker Compose
 
-Voor deze opdracht heb ik Drupal samen met MariaDB in Docker-containers uitgevoerd.
+Voor deze opdracht heb ik Drupal samen met MariaDB gebruikt in  Docker-containers.
 
-Drupal is het CMS zelf en MariaDB bewaart onder andere de content, gebruikers en andere databasegegevens.
+Drupal is het CMS zelf en MariaDB bewaart alle content , gebruikers en andere databasegegevens.
 
 Mijn `docker-compose.yml` ziet er zo uit:
 
@@ -104,7 +104,7 @@ Drupal draait in de container op poort `80`.
 
 Ik heb die gekoppeld aan poort `8081` op mijn computer.
 
-Daardoor kan ik Drupal openen via:
+Zo kan ik Drupal openen via:
 
 ```text
 http://localhost:8081
@@ -119,7 +119,7 @@ depends_on:
 
 Hiermee wordt de databasecontainer eerst gestart voordat Drupal wordt gestart.
 
-Dit zorgt vooral voor de juiste opstartvolgorde. Het betekent niet automatisch dat MariaDB op dat moment al volledig klaar is voor verbindingen.
+Het zorgt ervoor dat de opstartvolgorde correct is en betekend niet automatisch de mariaDB op dat moment klaar is voor de verbindingen.
 
 ## MariaDB
 
@@ -155,7 +155,7 @@ Voor deze schoolopdracht heb ik eenvoudige testwachtwoorden gebruikt.
 
 ---
 
-# Persistente opslag
+# Gegevens bewaren
 
 Ik heb ook volumes toegevoegd zodat belangrijke gegevens niet verdwijnen als ik de containers opnieuw aanmaak.
 Voor Drupal gebruik ik:
@@ -166,7 +166,7 @@ volumes:
   - ./themes/it_landscape_cv:/opt/drupal/web/themes/custom/it_landscape_cv
 ```
 
-drupal_sites= het bewaart de Drupal sites map en in deze map staan er onder andere configuratiebestanden die bij de Drupal installatie horen.
+drupal_sites= het bewaart de Drupal sites map en in deze map staan er ook configuratiebestanden die bij de Drupal installatie horen.
 
 ./themes/it_landscape_cv= dit is mijn custom theme map en die word gekoppeld aan /opt/drupal/web/themes/custom/it_landscape_cv  in de Drupal container en zo kan Drupal mijn eigen gemaakte theme vinden en gebruiken 
 
@@ -279,7 +279,7 @@ db
 
 en niet `localhost`.
 
-Dat komt doordat `db` de servicenaam van MariaDB is in mijn Docker Compose-bestand.
+Dat komt omdat `db` de servicenaam van MariaDB  in mijn Docker Compose-bestand zit.
 
 De containers kunnen elkaar via die servicenaam bereiken.
 
@@ -313,7 +313,7 @@ IT Landscape CMS
 
 ## Stap 8 - Installatie klaar
 
-Na de installatie kon ik de Drupal-site openen via:
+Na de installatie kon ik de Drupal site openen via:
 
 ```text
 http://localhost:8081
@@ -327,7 +327,7 @@ http://localhost:8081
 
 Voor deze opdracht moest ik ook een persoonlijke CV-pagina maken.
 
-Omdat mijn Drupal-versie geen standaard Basic Page-contenttype had, heb ik zelf een contenttype gemaakt.
+Omdat mijn Drupal versie geen standaard Basic Page-contenttype had, heb ik zelf een contenttype gemaakt.
 
 ## Contenttype CV
 
@@ -424,7 +424,8 @@ toegevoegd.
 
 Na het opslaan werd de CV als gewone Drupal-content gepubliceerd.
 
-De tussenkoppen heb ik duidelijker gemaakt met HTML-opmaak en de onderdelen staan als lijsten.
+
+De tussenkoppen heb ik duidelijker gemaakt met HTML opmaak en de onderdelen staan als lijsten.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/CMS/Screenshots/cv-resultaat.png" width="800" alt="Eindresultaat persoonlijke CV in Drupal">
 
@@ -488,7 +489,7 @@ Ik heb via CSS de opmaak van de tekst, tussenkoppen, marges en lijsten aangepast
 
 Ik wilde ook controleren of mijn CV niet zou verdwijnen wanneer de containers opnieuw worden gemaakt.
 
-Daarom heb ik eerst uitgevoerd:
+Daarom heb ik dit eerst uitgevoerd:
 
 ```bash
 docker compose down
@@ -572,7 +573,7 @@ Daardoor blijft mijn Drupal-data bewaard.
 
 # Volumes verwijderen
 
-Wanneer ik ook de volumes zou willen verwijderen, kan dit met:
+Wanneer ik ook de volumes zou willen verwijderen, kan ik dat doen met:
 
 ```bash
 docker compose down -v
@@ -585,7 +586,7 @@ drupal_sites
 drupal_db
 ```
 
-en daardoor kunnen de opgeslagen gegevens verdwijnen.
+en zo kunnen de opgeslagen gegevens verdwijnen.
 
 Voor normaal gebruik wil ik `-v` dus niet gebruiken als ik mijn site wil behouden.
 
@@ -656,5 +657,4 @@ en de Drupal `sites`-map wordt bewaard in:
 ```text
 drupal_sites
 ```
-
-Door deze volumes te gebruiken blijft de belangrijkste data behouden wanneer de containers opnieuw worden gestart of aangemaakt.
+Door deze volumes te gebruiken blijven de belangrijkste datas behouden wanneer de containers opnieuw worden gestart of aangemaakt.
