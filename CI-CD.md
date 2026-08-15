@@ -134,7 +134,7 @@ Via deze poort kan je de webpagina zien.
 
 # Docker-image lokaal testen
 
-Voor dat ik github actions heb gebruikt heb ik eerst gecontrolleerd of mijn dockerfile lokaal werkte.
+Voor dat ik github actions heb gebruikt heb ik eerst gecontrolleerd of mijn dockerfile lokaal werkt.
 
 Ik bouwde het image met:
 
@@ -142,7 +142,7 @@ Ik bouwde het image met:
 docker build -t cicd-demo .
 ```
 
-Hierbij krijgt het image de naam:
+Hier krijgt het image de naam:
 
 ```text
 cicd-demo
@@ -160,7 +160,7 @@ Daarna heb ik een container gestart met:
 docker run -d -p 8083:80 --name cicd-demo-container cicd-demo
 ```
 
-Poort `8083` van mijn computer wordt hierbij gekoppeld aan poort `80` van de container.
+Poort 8083 van mijn computer wordt hier gekoppeld aan poort 80 van de container.
 
 De optie `-d` zorgt ervoor dat de container op de achtergrond blijft draaien.
 
@@ -174,17 +174,16 @@ Na het starten van de container kon ik de pagina openen via:
 http://localhost:8083
 ```
 
-De pagina werd correct weergegeven.
 
 <img width="393" alt="CI/CD lokale webpagina" src="https://github.com/user-attachments/assets/a251787c-4bbb-4459-9a07-6995e50c2e33">
 
-Op deze manier wist ik dat de Dockerfile en mijn HTML-pagina correct werkten voordat ik de automatische workflow ging gebruiken.
+En zo kon ik zien dat de Dockerfile en mijn HTML pagina correct werkten.
 
 ---
 
 # GitHub Actions workflow
 
-Voor het automatisch bouwen en publiceren van het Docker-image heb ik GitHub Actions gebruikt.
+Voor het automatisch bouwen en publiceren van het Docker image heb ik GitHub Actions gebruikt.
 
 Het workflowbestand staat hier:
 
@@ -242,9 +241,9 @@ on:
       - main
 ```
 
-Dit betekent dat de workflow automatisch wordt uitgevoerd wanneer er iets naar de `main`-branch wordt gepusht.
+Het betekend dat de workflow automatisch word uitgevoerd wanneer er iets naar de main branch word gepusht.
 
-Ik moet het Docker-image dus niet elke keer zelf opnieuw bouwen en publiceren.
+Ik moet het Docker image dus niet elke keer zelf opnieuw bouwen en publiceren.
 
 ---
 
@@ -254,7 +253,7 @@ Ik moet het Docker-image dus niet elke keer zelf opnieuw bouwen en publiceren.
 runs-on: ubuntu-latest
 ```
 
-GitHub voert de workflow uit op een Ubuntu-machine die tijdelijk voor de workflow wordt aangemaakt.
+GitHub voert de workflow uit op een Ubuntu machine die tijdelijk voor de workflow wordt aangemaakt.
 
 ---
 
@@ -267,8 +266,8 @@ permissions:
 ```
 
 De workflow moet de inhoud van mijn repository kunnen lezen.
+En het heeft ook schrijfrechten nodig voor de packages omdat het Docker image naar github container Registry word gestuurd.
 
-Daarnaast heeft hij schrijfrechten nodig voor packages, omdat het Docker-image naar GitHub Container Registry wordt gestuurd.
 
 ---
 
@@ -296,13 +295,13 @@ Hiermee logt de workflow in bij:
 ghcr.io
 ```
 
-Als gebruikersnaam wordt mijn GitHub-account gebruikt:
+Als gebruikersnaam wordt mijn GitHub account naam  gebruikt:
 
 ```yaml
 ${{ github.actor }}
 ```
 
-Voor het wachtwoord wordt de automatisch beschikbare GitHub-token gebruikt:
+Voor het wachtwoord wordt de automatisch beschikbare GitHub token gebruikt:
 
 ```yaml
 ${{ secrets.GITHUB_TOKEN }}
@@ -362,7 +361,7 @@ De workflow werd succesvol afgerond.
 
 # GitHub Container Registry
 
-Na het uitvoeren van de workflow stond het Docker-image in GitHub Container Registry.
+Eens de workflow is uitgevoerd staat de docker image in de github container registry.
 
 De naam van het image is:
 
@@ -374,7 +373,7 @@ ghcr.io/webdeconline/it_landscape:latest
 
 <img width="600" alt="GitHub Container Registry image" src="https://github.com/user-attachments/assets/fb696a6f-278d-4e2d-a056-0ffa2281e919">
 
-Hiermee wist ik dat de workflow het image daadwerkelijk naar GitHub had gepubliceerd.
+Hierdoor kan ik dat de workflow echt gepubliceerd is naar github.
 
 ---
 
@@ -396,7 +395,7 @@ Daarna heb ik rechtstreeks vanuit dat image een nieuwe container gestart:
 docker run -d -p 8084:80 --name cicd-ghcr-test ghcr.io/webdeconline/it_landscape:latest
 ```
 
-Ik gebruikte hiervoor poort `8084`.
+Ik heb hiervoor de  poort `8084` gebruikt.
 
 Daarna controleerde ik de container met:
 
@@ -447,7 +446,7 @@ IT Landscape CI/CD Demo
 Docker Image gepubliceerd via GitHub Actions.
 ```
 
-Dit toont aan dat het image dat door GitHub Actions werd gebouwd en gepubliceerd ook werkelijk opnieuw gebruikt kan worden.
+Het toont dat de image die door github actions is gebouwd en geplubiceerd is opnieuw gebruikt kan worden.
 
 ---
 
@@ -483,17 +482,17 @@ Hiermee heb ik de volledige flow getest.
 
 ## Continuous Integration
 
-Het CI-gedeelte is vooral het automatisch bouwen van het Docker-image nadat er code naar `main` wordt gepusht.
+Het CI-gedeelte is vooral het automatisch bouwen van het Docker-image nadat er code naar `main` is gepusht.
 
-Als de Docker-build zou mislukken, is dit zichtbaar in GitHub Actions.
+Als de Docker build zou mislukken, is dat te zien in GitHub Actions.
 
 ## Continuous Delivery
 
-Het CD-gedeelte is het automatisch publiceren van het gebouwde Docker-image naar GitHub Container Registry.
 
-In deze opdracht wordt de website niet automatisch op een echte productieserver geplaatst.
+Het CD-gedeelte is het publiceren van de gebouwede dockker image naar github container registry.
 
-Het resultaat van de pipeline is een Docker-image dat daarna bijvoorbeeld op een server kan worden gedownload en gestart.
+
+Het resultaat van de pipeline is een Docker image dat daarna bijvoorbeeld op een server kan worden gedownload en gestart.
 
 ---
 
@@ -545,7 +544,7 @@ docker rm cicd-ghcr-test
 
 # Problemen oplossen
 
-Als de workflow niet werkt, controleer ik eerst de foutmelding in GitHub Actions.
+Als de workflow niet werkt controleer ik eerst de foutmelding in GitHub Actions.
 
 Dingen die ik daarbij kan controleren:
 
@@ -598,7 +597,7 @@ De webpagina was vervolgens bereikbaar via:
 http://localhost:8084
 ```
 
-Hiermee heb ik gecontroleerd dat niet alleen de GitHub Actions-workflow succesvol is, maar ook dat het gepubliceerde Docker-image werkelijk bruikbaar is.
+Hiermee heb ik gecontroleerd dat niet alleen de GitHub Actions-workflow werkt, maar ook dat het gepubliceerde Docker image echt gebruikt kan worden.
 
 De volledige flow die ik heb getest is:
 
