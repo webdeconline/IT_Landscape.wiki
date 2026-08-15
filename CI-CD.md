@@ -10,9 +10,9 @@ CI/CD staat voor **Continuous Integration** en **Continuous Delivery / Deploymen
 
 Bij Continuous Integration worden wijzigingen aan de code regelmatig samengevoegd en automatisch gecontroleerd of gebouwd.
 
-Continuous Delivery of Deployment gaat nog een stap verder. Hierbij kan een nieuwe versie van de software automatisch klaargezet of gepubliceerd worden.
+Continuous Delivery of Deployment kan een nieuwe versie van de software automatisch klaargezet of gepubliceerd worden.
 
-Het voordeel hiervan is dat er minder handmatig werk nodig is en dat fouten sneller opgemerkt kunnen worden.
+Het voordeel ervan is dat er minder manuele werk nodig is en dat de fouten sneller opgemerkt kunnen worden.
 
 Enkele voordelen van CI/CD:
 
@@ -27,11 +27,11 @@ Enkele voordelen van CI/CD:
 
 # Opdracht
 
-Voor dit onderdeel heb ik een eenvoudige webpagina gemaakt en deze in een Docker-image geplaatst.
+Voor dit deel van de opdrahct  heb ik een simpele webpagina gemaakt en deze in een Docker-image geplaatst.
 
 Daarna heb ik GitHub Actions gebruikt om het Docker-image automatisch te bouwen en te publiceren.
 
-Wanneer ik iets naar de `main`-branch push, gebeurt automatisch het volgende:
+Wanneer ik iets naar de main branch push, gebeurt automatisch het volgende:
 
 1. GitHub haalt mijn repository op
 2. De workflow logt in op GitHub Container Registry
@@ -48,14 +48,13 @@ De belangrijkste bestanden voor dit onderdeel zijn:
 
 ```text
 IT_Landscape
-│
-├── .github
-│   └── workflows
-│       └── docker-publish.yml
-│
-└── CICD
-    ├── Dockerfile
-    └── index.html
+ -.github
+   -- workflows
+       -- docker-publish.yml
+
+-- CICD
+    --Dockerfile
+    --index.html
 ```
 
 Het workflowbestand staat in:
