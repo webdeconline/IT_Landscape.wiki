@@ -69,7 +69,7 @@ GitHub Actions zoekt in deze map naar workflows die automatisch uitgevoerd moete
 
 # HTML-pagina
 
-Voor de test heb ik een eenvoudige HTML-pagina gemaakt.
+Voor de test heb ik een eenvoudige HTML pagina gemaakt.
 
 ## index.html
 
@@ -88,13 +88,13 @@ Voor de test heb ik een eenvoudige HTML-pagina gemaakt.
 
 <img width="697" alt="CI/CD HTML-pagina" src="https://github.com/user-attachments/assets/d8cffc8d-b40a-4046-81e8-2a72a155ede8">
 
-De pagina is bewust eenvoudig gehouden. Voor deze opdracht was het vooral belangrijk om aan te tonen dat het Docker-image automatisch gebouwd en gepubliceerd kan worden.
+Deze pagina is eenvoudig gemaakt want voor deze opdracht was het vooral belangrijk om te tonen dat het Docker image automatich word gebouwd en gepubliceerd kan worden.
 
 ---
 
 # Dockerfile
 
-Om de HTML-pagina in een container te laten draaien heb ik deze Dockerfile gebruikt:
+Om de HTML pagina in een container te laten draaien heb ik deze Dockerfile gebruikt:
 
 ```dockerfile
 FROM nginx:alpine
@@ -114,9 +114,9 @@ Met:
 FROM nginx:alpine
 ```
 
-gebruik ik Nginx als webserver. De Alpine-versie is een kleine en lichte versie van het image.
+gebruik ik Nginx als webserver. De Alpine versie is een kleine en lichte versie van het image.
 
-Daarna wordt mijn HTML-bestand naar de webmap van Nginx gekopieerd:
+Daarna wordt mijn HTML bestand naar de webmap van Nginx gekopieerd:
 
 ```dockerfile
 COPY index.html /usr/share/nginx/html/index.html
@@ -128,13 +128,13 @@ Tot slot wordt poort `80` gebruikt:
 EXPOSE 80
 ```
 
-Via deze poort kan Nginx de webpagina aanbieden.
+Via deze poort kan je de webpagina zien.
 
 ---
 
 # Docker-image lokaal testen
 
-Voordat ik GitHub Actions gebruikte, heb ik eerst gecontroleerd of mijn Dockerfile lokaal werkte.
+Voor dat ik github actions heb gebruikt heb ik eerst gecontrolleerd of mijn dockerfile lokaal werkte.
 
 Ik bouwde het image met:
 
