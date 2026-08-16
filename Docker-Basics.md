@@ -6,11 +6,7 @@
 
 ## Wat is Docker?
 
-Docker is een platform waarmee applicaties in containers kunnen draaien.
-
-Zo'n container bevat alles wat nodig is om een applicatie uit te voeren, bijvoorbeeld de code, libraries en configuratiebestanden.
-
-Het voordeel hiervan is dat een applicatie op verschillende computers in ongeveer dezelfde omgeving kan draaien.
+Docker is een platform waar je applicaties in containers kan draaien, zo een container heeft alles om een applicatie te kunnen uitvoeren zoals code, libraries en configuratiebestanden. Het voordeel ervan is  dat een applicatie op verschillende computers in ongeveer dezelfde omgeving kan draaien.
 
 ---
 
@@ -29,7 +25,8 @@ Enkele voordelen van Docker zijn:
 
 Docker bestaat sinds 2013.
 
-Containers werden populair omdat ze meestal lichter zijn dan volledige virtuele machines. Bij een virtuele machine draait er meestal een volledig apart besturingssysteem, terwijl containers de resources van het hostsysteem efficiënter kunnen gebruiken.
+Containers werden populair omdat ze meestal lichter zijn dan volledige virtuele machines. Bij een virtuele machine draait er meestal een volledig apart besturingssysteem.
+
 
 Docker wordt tegenwoordig bijvoorbeeld gebruikt voor:
 
@@ -44,11 +41,7 @@ Docker wordt tegenwoordig bijvoorbeeld gebruikt voor:
 
 # Docker images en containers
 
-Een Docker image kan ik zien als een soort basis of blauwdruk.
-
-In het image staan de bestanden en instellingen die nodig zijn om de applicatie te draaien.
-
-Een container is een draaiende instantie van zo'n image.
+Een Docker image kan je zien als een soort basis of blauwdruk. In het image staan de bestanden en de instellingen die je nodig hebt om een applicatie te laten draaien.
 
 In mijn demo heet mijn image:
 
@@ -56,8 +49,7 @@ In mijn demo heet mijn image:
 docker-basics-demo
 ```
 
-Wanneer ik dit image start, wordt er een container gemaakt waarin Nginx mijn HTML-pagina uitvoert.
-
+Wanneer ik deze image start, wordt er een container gemaakt waarin Nginx mijn HTML pagina uitvoert.
 Van hetzelfde image kunnen ook meerdere containers gestart worden.
 
 ---
@@ -81,8 +73,7 @@ docker ps
 ```
 
 Dit toont de containers die op dit moment actief zijn.
-
-Tijdens mijn demo gebruikte ik dit om te controleren of mijn container correct draaide.
+Tijdens mijn demo heb ik dit gebruikt om te controleren of mijn container correct draaide.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-ps.png" width="900" alt="Docker ps">
 
@@ -107,7 +98,6 @@ docker images
 ```
 
 Dit commando toont de Docker images die lokaal op mijn computer staan.
-
 Hier is mijn eigen image `docker-basics-demo` zichtbaar.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-images.png" width="900" alt="Docker images">
@@ -149,7 +139,7 @@ Bij dit commando:
 - `--name` geeft de container een eigen naam
 - `docker-basics-demo` is het image dat gebruikt wordt
 
-Daarna kon ik de webpagina openen via:
+Daarna kon ik de pagina openen via:
 
 ```text
 http://localhost:8080
@@ -196,7 +186,6 @@ Tijdens mijn demo heb ik de container eerst gestopt en daarna verwijderd.
 # Docker Desktop installeren
 
 Voor deze opdracht heb ik Docker Desktop gebruikt op Windows 11.
-
 Docker Desktop geeft mij een eenvoudige manier om Docker containers en images op Windows te gebruiken en te beheren.
 
 ## Docker Desktop downloaden
@@ -217,9 +206,7 @@ WSL staat voor:
 Windows Subsystem for Linux
 ```
 
-Hiermee kan Windows Linux-omgevingen uitvoeren.
-
-Dat is handig omdat veel Docker images gebaseerd zijn op Linux.
+Zo kan ik een windows Linux omgevingen uitvoeren en dat is handig omdat veel Docker images gebaseerd zijn op Linux.
 
 <img width="508" alt="Docker Desktop configuratie" src="https://github.com/user-attachments/assets/7e48ccd4-238d-4e47-907c-3e0b5f59715a">
 
@@ -269,12 +256,8 @@ EXPOSE 80
 FROM nginx:alpine
 ```
 
-Hiermee gebruik ik het Nginx-image als basis.
-
-Nginx is een webserver.
-
-Ik gebruik de Alpine-variant omdat deze relatief klein is.
-
+Hiermee gebruik ik het Nginx-image als basis. Nginx is een webserver.
+Ik heb de Alpine variant gebruikt.
 ---
 
 ## COPY
@@ -293,9 +276,7 @@ Hiermee kopieer ik mijn eigen `index.html` naar de map waar Nginx de bestanden v
 EXPOSE 80
 ```
 
-Hiermee geef ik aan dat de webserver in de container poort `80` gebruikt.
-
-Wanneer ik de container start, koppel ik deze poort aan poort `8080` van mijn computer.
+Zo geef ik aan dat de webserver in de container poort '80' word gebruikt. Dus als ik een container start dan koppel ik deze poort aan poort '8080' van mijn computer.
 
 ---
 
@@ -303,10 +284,7 @@ Wanneer ik de container start, koppel ik deze poort aan poort `8080` van mijn co
 
 ## Wat is Docker Compose?
 
-Met Docker Compose kan ik de configuratie van containers in een YAML-bestand opslaan.
-
-Daardoor hoef ik niet telkens een lang `docker run`-commando opnieuw te typen.
-
+Met Docker compose kan ik dus de configuratie van de containers in een YAML bestand opslaan. Zo hoef ik niet telkens een 'docker run' commando opnieuw uit te voeren.
 Voor mijn demo heb ik dit `compose.yaml`-bestand gebruikt:
 
 ```yaml
@@ -360,9 +338,9 @@ ports:
   - "8080:80"
 ```
 
-Hiermee wordt poort `8080` van mijn computer gekoppeld aan poort `80` van de container.
+Zo wordt poort `8080` van mijn computer gekoppeld aan poort `80` van de container.
 
-Daardoor blijft de pagina bereikbaar via:
+Zo blijft de pagina bereikbaar via:
 
 ```text
 http://localhost:8080
@@ -382,7 +360,7 @@ docker compose up -d
 
 `-d` zorgt ervoor dat ze op de achtergrond blijven draaien.
 
-Tijdens deze stap bouwde Docker Compose mijn image, maakte het netwerk aan en startte het de container.
+Tijdens deze stap bouwde Docker Compose mijn image en maakte het netwerk aan en startte het de container.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-compose.png" width="900" alt="Docker Compose uitvoeren">
 
@@ -408,9 +386,7 @@ Om alles opnieuw te stoppen gebruikte ik:
 docker compose down
 ```
 
-Dit stopt en verwijdert de containers die door deze Compose-configuratie gestart werden.
-
-Ook het bijhorende Compose-netwerk wordt verwijderd.
+Dit stopt en verwijdert de containers die gestart werden en ook de bijhorende Compose netwerk word verwijdert.
 
 <img src="https://raw.githubusercontent.com/webdeconline/IT_Landscape/main/DockerBasics/Screenshots/docker-down.png" width="900" alt="Docker Compose down">
 
@@ -423,12 +399,8 @@ Voor deze kleine demo kon ik de container rechtstreeks starten met:
 ```bash
 docker run
 ```
-
-Dat werkt goed wanneer ik maar één eenvoudige container nodig heb.
-
-Docker Compose is handiger wanneer ik de configuratie in een bestand wil bewaren of meerdere services samen wil beheren.
-
-Bij mijn CMS- en MongoDB-opdrachten was Compose bijvoorbeeld handig omdat daar meerdere containers samen moesten werken.
+Het werkt goed wanneer ik maar 1 eenvoudige container heb, docker compose is handiger wanneer ik de configuratie in een bestand wil bewaren of meerdere services samen wil beheren.
+Bij mijn CMS- en MongoDB-opdrachten was compose bijvoorbeeld handig omdat daar meerdere containers samen moesten werken.
 
 ---
 
@@ -456,13 +428,5 @@ http://localhost:8080
 ---
 
 # Besluit
-
-Met deze opdracht heb ik de basis van Docker praktisch getest.
-
-Ik heb geleerd wat het verschil is tussen een Docker image en een container en hoe ik zelf een image kan bouwen met een Dockerfile.
-
-Daarnaast heb ik containers leren starten, controleren, stoppen en verwijderen.
-
-Met Docker Compose heb ik dezelfde configuratie daarna in een YAML-bestand gezet.
-
-Daardoor hoef ik de volledige configuratie niet telkens opnieuw als een lang commando in te voeren.
+In deze opdracht heb ik dus de basis van Docker getest en ik heb ook geleerd wat her verschil is tussen een docker image en container en hoe dat ik zelf een image kan bouwen met een dockerfile. Ik heb ook geleerd hoe ik de containers moet starten, controlleren , stoppen en verwijderen.
+Met de docker compose heb ik dezelfde configuratie in een YAML bestand gezet en zo hoefde ik dezelfde configuratie niet telkens opnieuw als een lange commando uit te voeren.
