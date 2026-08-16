@@ -6,10 +6,7 @@
 
 ## Wat is MongoDB?
 
-MongoDB is een NoSQL-database.
-
-In plaats van gegevens in tabellen en rijen op te slaan, werkt MongoDB met databases, collections en documenten.
-
+MongoDB is een NoSQL-database. En in plaats van gegevens in tabellen en rijen op te slaan, werkt MongoDB met databases, collections en documenten.
 Die documenten lijken sterk op JSON-objecten.
 
 Enkele voordelen van MongoDB zijn:
@@ -33,11 +30,7 @@ MongoDB wordt bijvoorbeeld gebruikt voor:
 
 # MongoDB en Mongo Express met Docker Compose
 
-Voor deze opdracht heb ik MongoDB en Mongo Express met Docker Compose uitgevoerd.
-
-MongoDB is de database zelf.
-
-Mongo Express is een webinterface waarmee ik databases, collections en documenten kan bekijken en beheren.
+Voor deze opdracht heb ik MongoDB en Mongo Express met Docker Compose uitgevoerd. MongoDB is de database zelf en Mongo Express is een webinterface waarmee ik databases, collections en documenten kan bekijken en beheren.
 
 Mijn `docker-compose.yml` ziet er zo uit:
 
@@ -102,9 +95,7 @@ ports:
   - "27017:27017"
 ```
 
-MongoDB gebruikt standaard poort `27017`.
-
-Hiermee wordt poort `27017` van mijn computer gekoppeld aan dezelfde poort in de container.
+MongoDB gebruikt standaard poort `27017`, en zo wordt poort `27017` van mijn computer gekoppeld aan dezelfde poort in de container.
 
 ---
 
@@ -116,8 +107,7 @@ environment:
   MONGO_INITDB_ROOT_PASSWORD: password123
 ```
 
-Met deze instellingen wordt bij de eerste initialisatie een administratoraccount aangemaakt.
-
+Met deze instellingen word er bij de eerste start een administrator accound aangemaakt.
 Voor deze opdracht heb ik eenvoudige testgegevens gebruikt.
 
 ---
@@ -131,9 +121,7 @@ mongo-express:
   image: mongo-express:latest
 ```
 
-De webinterface draait in de container op poort `8081`.
-
-Ik heb die gekoppeld aan poort `8082` op mijn computer:
+De webinterface draait in de container op poort `8081` en die ik gekoppeld aan poort `8082` op mijn computer:
 
 ```yaml
 ports:
@@ -158,7 +146,7 @@ Hier staat `mongodb` en niet `localhost`, omdat `mongodb` de servicenaam van de 
 
 # Persistente opslag
 
-Ik wilde voorkomen dat mijn database zou verdwijnen wanneer de container opnieuw werd aangemaakt.
+Ik wou voorkomen dat mijn database zou verdwijnen wanneer de container opnieuw werd aangemaakt.
 
 Daarom heb ik een Docker-volume toegevoegd:
 
@@ -301,7 +289,7 @@ correct werkt.
 
 # Backup maken
 
-Naast het Docker-volume heb ik ook een echte backup van de database gemaakt.
+Naast het Docker volume heb ik ook een echte backup van de database gemaakt.
 
 Daarvoor heb ik `mongodump` gebruikt.
 
@@ -338,8 +326,7 @@ Het metadata-bestand bevat informatie over de collection.
 ---
 
 # Backup terugzetten
-
-Ik wilde ook controleren of de backup werkelijk bruikbaar was.
+Ik wou ook controleren of ik de backup echt kon gebruiken.
 
 Daarom heb ik hem teruggezet naar een aparte database:
 
@@ -376,7 +363,7 @@ Hiermee wist ik dat zowel de backup als de restore werkte.
 # Belangrijkste MongoDB-concepten
 ## Schaalbaarheid
 
-MongoDB kan opgeschaald worden wanneer een applicatie groeit. Dat kan bijvoorbeeld door data over meerdere servers te verdelen. Daardoor kan MongoDB grotere hoeveelheden data en meer gebruikers verwerken.
+MongoDB kan opgeschaald worden wanneer een applicatie groeit. Dat kan bijvoorbeeld door data over meerdere servers te verdelen. Zo kan MongoDB grotere hoeveelheid  data en meer gebruikers verwerken.
 
 ## Database
 
@@ -400,9 +387,7 @@ Mijn collection heet:
 students
 ```
 
-Een collection lijkt een beetje op een tabel bij een relationele database.
-
-Het verschil is dat documenten in MongoDB flexibeler kunnen zijn en niet altijd exact dezelfde velden hoeven te bevatten.
+Een collection lijkt een beetje op een tabel bij een relationele database. Het enigste verschil is dat documenten in MongoDB flexibeler kunnen zijn en niet altijd exact dezelfde velden hoeven te bevatten.
 
 ---
 
@@ -489,9 +474,8 @@ docker compose down
 
 worden de containers en het Docker-netwerk verwijderd.
 
-Het volume blijft wel bestaan.
+Het volume blijft wel bestaan. En zo blijft de MongoDB data bewaard.
 
-Daardoor blijft mijn MongoDB-data bewaard.
 
 Als ik ook de volumes zou verwijderen met:
 
@@ -507,9 +491,7 @@ mongodb_data
 
 verwijderd.
 
-Dan zou de opgeslagen database verloren kunnen gaan.
-
-Daarom gebruik ik `-v` niet als ik mijn gegevens wil bewaren.
+Dan zou de opgeslagen database verloren kunnen gaan. Daarom gebruik ik `-v` niet als ik mijn gegevens wil bewaren.
 
 ---
 
@@ -543,7 +525,7 @@ Voor Mongo Express:
 docker compose logs mongo-express
 ```
 
-Als Mongo Express geen verbinding kan maken met MongoDB controleer ik ook of deze instelling correct staat:
+Als Mongo Express geen verbinding kan maken met MongoDB dan controleer ik ook of deze instelling correct staat:
 
 ```text
 ME_CONFIG_MONGODB_SERVER=mongodb
@@ -555,7 +537,7 @@ De host moet `mongodb` zijn omdat dat de servicenaam van de MongoDB-container is
 
 # Besluit
 
-Voor dit onderdeel heb ik MongoDB en Mongo Express met Docker Compose opgezet.
+Voor deze onderdeel heb ik MongoDB en Mongo Express met Docker Compose opgezet.
 
 Daarna heb ik:
 
@@ -577,5 +559,4 @@ mongodb_data
 ```
 
 Door het volume blijft de data bestaan wanneer de container opnieuw wordt aangemaakt.
-
-Met `mongodump` en `mongorestore` heb ik daarnaast getest hoe ik een aparte backup kan maken en terugzetten.
+Met `mongodump` en `mongorestore` heb ik ook getest hoe ik een aparte backup kan maken en terugzetten.
